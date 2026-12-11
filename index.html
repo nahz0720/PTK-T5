@@ -2174,7 +2174,7 @@ let openRoomPick=()=>{};
       delArm=false;try{const k=HS.findIndex(h=>h.uid===uid);await db.collection('houses').doc(uid).delete();if(k>=0)HS.splice(k,1);if(scene==='room'){setScene('gangnam');me.x=ST_DOORS[0];me.y=452;pushPresence(true)}hnote('집을 허물었어요');renderPick()}catch(err){hnote('집 허물기에 실패했어요')}return}
     if(b.dataset.st!==undefined){const st=+b.dataset.st;if(!can())return;const cur=HS.find(h=>h.uid===uid);
       const v={uid,name:myName,style:st,t:cur?cur.t:Date.now()};
-      try{await db.collection('houses').doc(uid).set(v);if(cur){cur.style=st;cur.name=myName}else{HS.push(v);HS.sort((a,b)=>a.t-b.t)}mode='list';renderPick();
+      try{await db.collection('houses').doc(uid).set(v);/* 저장 중에 서버 목록이 먼저 들어왔을 수 있어서, 저장 뒤에 다시 찾아서 중복 없이 반영 */const now2=HS.find(h=>h.uid===uid);if(now2){now2.style=st;now2.name=myName}else{HS.push(v);HS.sort((a,b)=>a.t-b.t)}mode='list';renderPick();
         hnote(cur?'집 스타일을 바꿨어요 🎨':'내 집이 생겼어요! 🏠');goHouse(HS.findIndex(h=>h.uid===uid))}catch(err){hnote('집 저장에 실패했어요. 잠시 후 다시 해 주세요')}}});
   setInterval(()=>{hint.classList.toggle('hide',!(inGame&&scene==='gangnam'));hb.classList.toggle('hide',!(inGame&&scene==='room'));if(scene!=='room'&&!pk.classList.contains('hide'))pk.classList.add('hide');if(!inGame)return;const d=nearDoor();
     if(scene!=='gangnam'){shownDoor=-1;dismissed=-1;return}
@@ -2361,7 +2361,7 @@ const timer=setTimeout(()=>{if(!msgs.length)setStatus('연결이 느려요. 잠�
   db.collection('homeOcc').onSnapshot(snap=>{const o={};for(const d of snap.docs){const v=d.data();if(!v||!v.uid)continue;o[String(v.uid)]={uid:String(v.uid),name:String(v.name||'').slice(0,10),look:cleanLook(v.look),room:v.room,t:Number(v.t)||0,lx:typeof v.lx==='number'?v.lx:null,ly:typeof v.ly==='number'?v.ly:0,pose:['sit','lie','wash'].includes(v.pose)?v.pose:'',dir:['up','down','left','right'].includes(v.dir)?v.dir:'down',hx:typeof v.hx==='number'?v.hx:null,hy:typeof v.hy==='number'?v.hy:0}}OCC=o;homeFix()},()=>{});
   db.collection('homeRooms').onSnapshot(snap=>{let n=4;for(const d of snap.docs)if(d.id==='meta'){const v=d.data();if(v&&Number.isFinite(Number(v.n)))n=Math.max(1,Math.min(40,Math.floor(Number(v.n))))}if(n!==roomN){roomN=n}},()=>{});
   db.collection('houses').onSnapshot(snap=>{const L=[];for(const d of snap.docs){const v=d.data();if(!v||!v.uid)continue;L.push({uid:String(v.uid),name:String(v.name||'').slice(0,10),style:Math.max(0,Math.min(9,Math.floor(+v.style||0))),t:+v.t||0})}
-    L.sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));HS=L;renderPick()},()=>{});
+    L.sort((a,b)=>a.t-b.t||(a.uid<b.uid?-1:1));HS=L.filter((h,i)=>L.findIndex(q=>q.uid===h.uid)===i);renderPick()},()=>{});
   db.collection('seats9').onSnapshot(snap=>{const o={},today=dayKey();for(const d of snap.docs){const v=d.data();if(!v||typeof v.n!=='number')continue;
     if(v.day!==today){if(v.uid===uid)db.collection('seats9').doc(d.id).delete().catch(()=>{});continue}
     o[v.n]={n:v.n,uid:String(v.uid||''),name:String(v.name||'').slice(0,10),look:cleanLook(v.look),day:v.day}}RES=o;seatShown=''},()=>{});
