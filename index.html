@@ -1771,13 +1771,13 @@ function cmPresent(){const now=Date.now(),L=[{pid,name:myName}],seen=new Set([pi
   for(const p of lastPlayers||[]){const s=p&&(p.state||p.presence||p.data||p)||{};if(s.cm!==1||s.gone||typeof s.t!=='number'||now-s.t>45000||!s.pid||seen.has(String(s.pid)))continue;seen.add(String(s.pid));L.push({pid:String(s.pid),name:String(s.name||'').slice(0,10)})}
   return L}
 const cmHere=x=>cmPresent().some(p=>p.pid===x);
-const CM_PROV=['우물 안 개구리','소 귀에 경 읽기','그림의 떡','하늘의 별 따기','누워서 떡 먹기','고래 싸움에 새우 등 터진다','등잔 밑이 어둡다','낮말은 새가 듣고 밤말은 쥐가 듣는다','금강산도 식후경','티끌 모아 태산','발 없는 말이 천 리 간다','원숭이도 나무에서 떨어진다','호랑이도 제 말 하면 온다'];
-const CM_IDIOM=['일석이조','동문서답','오비이락','어부지리','사면초가','토사구팽','화룡점정','괄목상대','과유불급','새옹지마','조삼모사','청출어람','형설지공','각주구검','수주대토','마이동풍','적반하장','이심전심','유비무환','온고지신','자업자득','다다익선','일취월장','죽마고우','안하무인','우왕좌왕','갑론을박'];
-const cmCat=w=>CM_IDIOM.includes(w)?2:CM_PROV.includes(w)?1:0;
+const CM_PROV=['우물 안 개구리','소 귀에 경 읽기','그림의 떡','하늘의 별 따기','누워서 떡 먹기','고래 싸움에 새우 등 터진다','등잔 밑이 어둡다','낮말은 새가 듣고 밤말은 쥐가 듣는다','금강산도 식후경','티끌 모아 태산','발 없는 말이 천 리 간다','원숭이도 나무에서 떨어진다','호랑이도 제 말 하면 온다','가는 말이 고와야 오는 말이 곱다','개구리 올챙이 적 생각 못 한다','고양이 목에 방울 달기','꿩 먹고 알 먹기','닭 쫓던 개 지붕 쳐다본다','돌다리도 두들겨 보고 건너라','떡 줄 사람은 생각도 않는데 김칫국부터 마신다','바늘 도둑이 소도둑 된다','빈 수레가 요란하다','세 살 버릇 여든까지 간다','소 잃고 외양간 고친다','열 번 찍어 안 넘어가는 나무 없다','작은 고추가 맵다','지렁이도 밟으면 꿈틀한다','콩 심은 데 콩 나고 팥 심은 데 팥 난다','하룻강아지 범 무서운 줄 모른다','개천에서 용 난다','김칫국부터 마신다','도토리 키 재기','말 한마디로 천 냥 빚을 갚는다','배보다 배꼽이 더 크다','벼는 익을수록 고개를 숙인다','싼 게 비지떡','언 발에 오줌 누기','뛰는 놈 위에 나는 놈 있다'];
+const CM_IDIOM=['일석이조','동문서답','오비이락','어부지리','사면초가','토사구팽','화룡점정','괄목상대','과유불급','새옹지마','조삼모사','청출어람','형설지공','각주구검','수주대토','마이동풍','적반하장','이심전심','유비무환','온고지신','자업자득','다다익선','일취월장','죽마고우','안하무인','우왕좌왕','갑론을박','동고동락','이구동성','일거양득','전화위복','고진감래','대기만성','사필귀정','오리무중','막상막하','설상가상','금상첨화','십중팔구','작심삼일','아전인수','어불성설','결자해지','표리부동','타산지석','풍전등화','감언이설'];
+const cmCat=w=>CM_IDIOM.includes(w)?2:CM_PROV.includes(w)?1:0;for(const w of CM_PROV.concat(CM_IDIOM))if(!CM_WORDS.includes(w))CM_WORDS.push(w);
 let cmLv=(()=>{const v=Number(store.get('cm.lv'));return v>=1&&v<=3?v:1})();
 const CM_LVN=['','쉬움','중간','어려움'],CM_PRIZE=10000;
 function cmPick(used,lv){lv=lv||1;const cats=[0,1,2].slice(0,lv),c=cats[Math.floor(Math.random()*cats.length)];
-  const pool=CM_WORDS.map((w,i)=>i).filter(i=>cmCat(CM_WORDS[i])===c),free=pool.filter(i=>!(used||[]).includes(i));const L=free.length?free:pool;return L[Math.floor(Math.random()*L.length)]}
+  let pool=CM_WORDS.map((w,i)=>i).filter(i=>cmCat(CM_WORDS[i])===c);if(!pool.length)pool=CM_WORDS.map((w,i)=>i);const free=pool.filter(i=>!(used||[]).includes(i));const L=free.length?free:pool;return L[Math.floor(Math.random()*L.length)]}
 function cmSave(g){if(!db||readOnly)return;g.t=Date.now();CM&&(CM.g=g);db.collection('catch').doc('g').set(g).catch(()=>{});cmRender()}
 function cmStart(){const ps=cmPresent();if(ps.length<CM_MIN){hnote('3명 이상 모여야 시작할 수 있어요');return}if(readOnly||!db){hnote('편집 권한이 있어야 해요');return}
   const i=cmPick([],cmLv),dr=ps[Math.floor(Math.random()*ps.length)];
