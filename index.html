@@ -604,11 +604,11 @@ function seatLock(){return inGame&&(me.pose==='sit'||me.pose==='eat')}/* 임시 
 /* ===== 픽셀 캐릭터 조합 (제미나이 시트 기반) =====
    아틀라스: 3칸(앞/옆/뒤) × 77줄. 0 기본 몸(윗부분) · 1~15 머리 · 16~30 머리(몸 아래로 내려오는 부분) · 31~39 상의 · 40~46 하의 · 47~61 머리색 마스크 · 62~76 아래머리 마스크 */
 const CH={
-  HAIRS:["짧은 머리 1", "짧은 머리 2", "짧은 머리 3", "짧은 머리 4", "짧은 머리 5", "짧은 머리 6", "단발 1", "단발 2", "단발 3", "단발 4", "단발 5", "단발 6", "긴 머리 1", "긴 머리 2", "긴 머리 3", "긴 머리 4", "긴 머리 5", "긴 머리 6", "병아리", "오리", "악어", "곰", "푸들", "공룡", "꽃", "흰곰", "치이카와", "산타 모자", "검정 비니", "검정 캡", "민머리", "물고기", "검은 고양이", "흰 고양이"],
-  HG:[['짧은 머리',[30,0,1,2,3,4,5]],['단발',[6,7,8,9,10,11]],['긴 머리',[12,13,14,15,16,17]],['모자',[18,19,20,21,22,23,24,25,26,31,32,33,27,28]]],
+  HAIRS:["짧은 머리 1", "짧은 머리 2", "짧은 머리 3", "짧은 머리 4", "짧은 머리 5", "짧은 머리 6", "단발 1", "단발 2", "단발 3", "단발 4", "단발 5", "단발 6", "긴 머리 1", "긴 머리 2", "긴 머리 3", "긴 머리 4", "긴 머리 5", "긴 머리 6", "병아리", "오리", "악어", "곰", "푸들", "공룡", "꽃", "흰곰", "치이카와", "산타 모자", "검정 비니", "검정 캡", "민머리", "물고기", "검은 고양이"],
+  HG:[['짧은 머리',[30,0,1,2,3,4,5]],['단발',[6,7,8,9,10,11]],['긴 머리',[12,13,14,15,16,17]],['모자',[18,19,20,21,22,23,24,25,26,31,32,27,28]]],
   TOPS:['흰 티','검정 민소매','검정 반팔','흰 셔츠','회색 후드','산타 상의','조개 비키니'],TF:[null,'t_tank','t_tee_blk','t_shirt','t_hood','t_santa','t_shell'],
   BOTS:['흰 반바지','검정 바지','빨간 바지','청바지','회색 바지'],BF:[null,'b_black','b_red','b_jeans','b_gray'],
-  COS:['없음','멜빵 반바지','멜빵 바지','공룡 옷','하늘 드레스','인어','산타 복장','검정 츄리닝','회색 후드 + 청바지','핑크 니트 + 흰 바지','흰 반팔티 + 청바지','웨딩드레스','천사'],CF:[null,'c_shortall','c_overall','c_dino','c_dress','c_mermaid','c_santa2','c_track','c_hood','c_knit','c_tee','c_wedding','c_angel2'],NOHAIR:[3,6,8,11],
+  COS:['없음','멜빵 반바지','멜빵 바지','공룡 옷','하늘 드레스','인어','산타 복장','검정 츄리닝','회색 후드 + 청바지','핑크 니트 + 흰 바지','흰 반팔티 + 청바지','웨딩드레스','천사'],CF:[null,'c_shortall','c_overall','c_dino','c_dress','c_mermaid','c_santa','c_track','c_hood','c_knit','c_tee','c_wedding','c_angel2'],NOHAIR:[3,6,8,11],
   SKINC:[['기본',null],['아주 밝게','#fff0e4'],['밝게','#fbe0cc'],['분홍빛','#f3bea4'],['황갈색','#d9a07a'],['갈색','#b07150'],['진갈색','#7a4a32']],
   M:{"w": 270, "h": 300, "fy": 291, "poses": ["stand", "walk", "run", "rest", "floor", "kbd", "pick", "tray", "punch", "weapon", "raise", "bike", "bball", "ballhold", "ballrun", "sleep", "lie"], "eyes": {"stand": [[113.7, 147.0], [155.9, 147.2]], "walk": [[114.9, 138.0], [157.0, 138.2]], "run": [[112.6, 151.5], [154.8, 151.7]], "rest": [[113.7, 155.3], [155.9, 155.5]], "floor": [[114.1, 159.0], [156.2, 159.2]], "kbd": [[113.7, 116.3], [155.9, 116.5]], "pick": [[113.0, 108.0], [155.1, 108.2]], "tray": [[111.5, 131.3], [153.6, 131.5]], "punch": [[113.0, 134.3], [155.1, 134.5]], "weapon": [[111.5, 130.5], [153.6, 130.7]], "raise": [[129.9, 123.8], [172.0, 124.0]], "bike": [[114.1, 160.5], [156.2, 160.7]], "bball": [[126.9, 164.3], [169.0, 164.5]], "ballhold": [[111.1, 134.3], [153.2, 134.5]], "ballrun": [[113.7, 151.5], [155.9, 151.7]]}},imgs:{},ready:false,cache:new Map(),img:null
 };
@@ -629,7 +629,7 @@ CH.cosDy=function(C,B,pi,c,w,h){if(!C||!B||!C.naturalWidth||!B.naturalWidth)retu
   const top=im=>{const t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(im,pi*w,c*h,w,h,0,0,w,h);const p=x.getImageData(0,0,w,h).data;
     for(let y=0;y<h;y++){let n=0;for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4;if(p[i+3]<200)continue;const r=p[i];if(r<120)continue;const a=p[i+1]/r,b=p[i+2]/r;if(Math.abs(a-.841)<.06&&Math.abs(b-.706)<.08)n++}if(n>=4)return y}return -1};
   const a=top(B),b=top(C),v=a>=0&&b>=0&&Math.abs(b-a)>6&&Math.abs(b-a)<80?b-a:0;this._cdy.set(k,v);return v};
-const NEWH=[6,12,13,21,22,23,27,33];
+const NEWH=[];
 CH.compose=function(L){
   const pose=this.poseNow||(this.sitNow||this.typeNow?'kbd':this.walkNow?'walk':'stand'),mir=this.walkNow===2&&!this.sitNow&&!this.poseNow;
   const key=[L.hd,L.skI,L.tp,L.bt,L.cs,pose,mir?1:0,this.shut?1:0,L.ex&&EXP_IMG.complete&&EX2.complete&&EX2.naturalWidth?L.ex:0].join(',');let cv=this.cache.get(key);if(cv)return cv;
@@ -637,8 +637,8 @@ CH.compose=function(L){
   cv=document.createElement('canvas');cv.width=w*3;cv.height=h;const g=cv.getContext('2d',{willReadFrequently:true});
   const t=this._t||(this._t=document.createElement('canvas'));t.width=w;t.height=h;const tg=t.getContext('2d',{willReadFrequently:true});
   let miss=false;const get=n=>{if(!n)return null;const im=this.I(n);if(!im)miss=true;return im};
-  const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<34&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?(NEWH.includes(L.hd)?'h'+L.hd+'n':'h'+L.hd):null;
-  const B=get((!cf&&!tf&&!bf)?'base4':'base'),C=get(cf),T=get(tf),Bt=get(bf),Hh=get(hf);
+  const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<33&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?(NEWH.includes(L.hd)?'h'+L.hd+'n':'h'+L.hd):null;
+  const B=get('base'),C=get(cf),T=get(tf),Bt=get(bf),Hh=get(hf);
   const skc=this.SKINC[L.skI]?.[1],sk=skc?[parseInt(skc.slice(1,3),16),parseInt(skc.slice(3,5),16),parseInt(skc.slice(5,7),16)]:null;
   for(let c=0;c<3;c++){tg.clearRect(0,0,w,h);const hdy=cf&&pose==='kbd'?this.cosDy(C,B,pi,c,w,h):0,d=(im,row,oy)=>{if(im)tg.drawImage(im,pi*w,row*h,w,h,0,oy||0,w,h)};
     if(Hh&&Hh.naturalHeight>=h*9)d(Hh,c+6,hdy);
@@ -686,12 +686,12 @@ function spriteShut(...a){CH.shut=1;try{sprite(...a)}finally{CH.shut=0}}
 function spriteType(f,...a){CH.typeNow=f+1;try{spriteSit(...a)}finally{CH.typeNow=0}}
 let BUSTOFF=false;function spriteBust(c,ox,oy,sc,L,dir,fr){c.save();c.beginPath();c.rect(ox-60*sc,oy-60*sc,136*sc,60*sc+BUST_CUT*sc);c.clip();sprite(c,ox,oy+BUST_DY*sc,sc,L,dir,0);c.restore()}
 const BUST_DY=0,BUST_CUT=19.5;
-function spriteSit(...a){if(!BUSTOFF&&!CH.typeNow&&!CH.poseNow){spriteBust(...a);return}if(!CH.typeNow&&!CH.poseNow){const L=a[4]||{};if(!CH.CF[L.cs]&&!CH.TF[L.tp]&&!CH.BF[L.bt]){CH.poseNow='rest';try{a[2]=a[2]-39*a[3]*.13;sprite(...a)}finally{CH.poseNow=null}return}}CH.sitNow=1;try{sprite(...a)}finally{CH.sitNow=0}}
+function spriteSit(...a){if(!BUSTOFF&&!CH.typeNow&&!CH.poseNow){spriteBust(...a);return}CH.sitNow=1;try{sprite(...a)}finally{CH.sitNow=0}}
 /* 새 동작(시트의 17가지 중): 자전거·농구·돗자리 휴식·쟁반·무기 휘두르기·주먹 */
 function spritePose(p,...a){CH.poseNow=p;try{sprite(...a)}finally{CH.poseNow=null}}
 function poseFor(a,moving){const n=Date.now();
-  if(a.swT&&n-a.swT<450)return n-a.swT<150?'raise':'weapon';
-  const pt=a.pushT||(a.push&&a.push.t)||0;if(pt&&n-pt<400)return n-pt<140?'raise':'punch';
+  if(a.swT&&n-a.swT<450)return scene==='park'&&a.mo==='ball'?'bball':'weapon';
+  const pt=a.pushT||(a.push&&a.push.t)||0;if(pt&&n-pt<400)return 'punch';
   if(scene==='park'&&a.mo==='bike')return 'bike';if(scene==='park'&&a.mo==='ball')return moving?'ballrun':'ballhold';if(scene==='park'&&a.mo==='mat')return 'rest';
   if(scene==='cafe'&&a.tray)return 'tray';return null}
 function drawBike(sx,sy,dir,behind){const fx=sx+8*SC,fy=sy+23.6*SC,t=performance.now()/120,OL='#2b2f3a';cx.save();cx.lineWidth=3;cx.strokeStyle=OL;
@@ -718,7 +718,7 @@ function drawGameSigns(cam){GSIGNS=[];return;pxSign(cam,WBOARD.x+WBOARD.w/2,WBOA
 function gameSignAt(wx,wy){if(scene!=='floor9')return'';for(const g of GSIGNS)if(wx>=g.x0&&wx<=g.x1&&wy>=g.y0&&wy<=g.y1)return g.k;if(wx>=RVT.x&&wx<=RVT.x+RVT.w&&wy>=RVT.y-10&&wy<=RVT.y+RVT.h)return'rv';return''}
 function drawClosetTag(cam){return;const x=CLOSET.x+CLOSET.w/2-cam.x,y=CLOSET.y-10-cam.y;cx.save();cx.font='bold 13px Galmuri11,sans-serif';const t='👕 옷장',tw=cx.measureText(t).width+14;
   cx.fillStyle='#2b1f22';cx.fillRect(x-tw/2-2,y-11,tw+4,22);cx.fillStyle='#fff3c4';cx.fillRect(x-tw/2,y-9,tw,18);cx.fillStyle='#2b1f22';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y+1);cx.restore()}
-const INV=[['헤어스타일',[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,30,18,19,20,21,22,23,24,25,26,31,32,33,27,28].map(h=>({n:CH.HAIRS[h],set:{hd:h},hair:isHatHd(h)?0:1,on:L=>L.hd===h}))],['코스튬',[{n:'기본 (흰 티)',set:{tp:0,bt:0,cs:0},on:L=>!L.cs}].concat(CH.COS.slice(1).map((n,j)=>({n,set:{cs:j+1},on:L=>L.cs===j+1})))]];
+const INV=[['헤어스타일',[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,30,18,19,20,21,22,23,24,25,26,31,32,27,28].map(h=>({n:CH.HAIRS[h],set:{hd:h},hair:isHatHd(h)?0:1,on:L=>L.hd===h}))],['코스튬',[{n:'기본 (흰 티)',set:{tp:0,bt:0,cs:0},on:L=>!L.cs}].concat(CH.COS.slice(1).map((n,j)=>({n,set:{cs:j+1},on:L=>L.cs===j+1})))]];
 const BL_N=['하치와레 풍선','치이카와 풍선','우사기 풍선','짱구 풍선','흰둥이 풍선'],BL_P=1000;
 const SHOP=(()=>{const L=[];let hi=0;for(const it of INV[0][1]){const h=it.set.hd;if(isHatHd(h)&&h!==29){L.push({k:'h'+h,n:it.n,p:2000+(hi%5)*1000,t:'옷'});hi++}}
   CH.COS.slice(1).forEach((n,j)=>L.push({k:'c'+(j+1),n,p:3000+(j%8)*1000,t:'옷'}));{let ri=0;for(const it of INV[0][1]){const h=it.set.hd;if(!isHatHd(h)&&h!==0&&h!==30){L.push({k:'r'+h,n:it.n,p:1000+(ri%3)*1000,t:'머리'});ri++}}}BL_N.forEach((n,i)=>L.push({k:'b'+(i+1),n,p:BL_P,t:'풍선'}));return L})();
@@ -4817,7 +4817,7 @@ html body #pgRoom .bg-grid button.hit{background:#ff8fa8;color:#fff}html body #p
 #pgRoom .wd-bar{height:10px;margin:10px auto;max-width:360px;border:2px solid #0b3a73;border-radius:6px;overflow:hidden;background:#fff}#pgRoom .wd-bar i{display:block;height:100%;background:linear-gradient(90deg,#e0335f,#ffd23f)}
 #pgRoom .wd-f{display:flex;gap:6px;max-width:360px;margin:0 auto}#pgRoom .wd-in{flex:1;min-height:40px;font:inherit;font-size:18px;padding:0 10px;border:3px solid #0b3a73;border-radius:8px}
 #pgRoom .wd-err{color:#d81f3c;text-align:center;font-size:13px;margin:6px 0 0}
-html body #pgRoom .rv-bt .rv-q.cf{background:linear-gradient(180deg,#ff8a8a,#d81f3c)!important}</style><script>(()=>{const BUILD='1797527552';let shown=false;
+html body #pgRoom .rv-bt .rv-q.cf{background:linear-gradient(180deg,#ff8a8a,#d81f3c)!important}</style><script>(()=>{const BUILD='1797527902';let shown=false;
 async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||j.v===BUILD||shown)return;
   const busy=()=>!!(document.getElementById('cmRoom')||document.getElementById('rvRoom')||document.getElementById('akRoom')||document.getElementById('pgRoom')||document.getElementById('shopDlg')||document.getElementById('closet'));
   const hudOn=id=>{const e=document.getElementById(id);return !!e&&!e.hidden};if(busy()||hudOn('dlHud')||hudOn('phHud'))return;shown=true;
