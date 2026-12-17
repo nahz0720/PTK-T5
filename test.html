@@ -620,7 +620,7 @@ CH.compose=function(L){
   const t=this._t||(this._t=document.createElement('canvas'));t.width=w;t.height=h;const tg=t.getContext('2d',{willReadFrequently:true});
   let miss=false;const get=n=>{if(!n)return null;const im=this.I(n);if(!im)miss=true;return im};
   const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<33&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?'h'+L.hd:null;
-  const B=get((!cf&&!tf&&!bf)?'base3':'base'),C=get(cf),T=get(tf),Bt=get(bf),Hh=get(hf);
+  const B=get((!cf&&!tf&&!bf)?'base4':'base'),C=get(cf),T=get(tf),Bt=get(bf),Hh=get(hf);
   const skc=this.SKINC[L.skI]?.[1],sk=skc?[parseInt(skc.slice(1,3),16),parseInt(skc.slice(3,5),16),parseInt(skc.slice(5,7),16)]:null;
   for(let c=0;c<3;c++){tg.clearRect(0,0,w,h);const hdy=cf&&pose==='kbd'?this.cosDy(C,B,pi,c,w,h):0,d=(im,row,oy)=>{if(im)tg.drawImage(im,pi*w,row*h,w,h,0,oy||0,w,h)};
     if(Hh&&Hh.naturalHeight>=h*9)d(Hh,c+6,hdy);
@@ -668,12 +668,12 @@ function spriteShut(...a){CH.shut=1;try{sprite(...a)}finally{CH.shut=0}}
 function spriteType(f,...a){CH.typeNow=f+1;try{spriteSit(...a)}finally{CH.typeNow=0}}
 let BUSTOFF=false;function spriteBust(c,ox,oy,sc,L,dir,fr){c.save();c.beginPath();c.rect(ox-60*sc,oy-60*sc,136*sc,60*sc+BUST_CUT*sc);c.clip();sprite(c,ox,oy+BUST_DY*sc,sc,L,dir,0);c.restore()}
 const BUST_DY=0,BUST_CUT=19.5;
-function spriteSit(...a){if(!BUSTOFF&&!CH.typeNow&&!CH.poseNow){spriteBust(...a);return}CH.sitNow=1;try{sprite(...a)}finally{CH.sitNow=0}}
+function spriteSit(...a){if(!BUSTOFF&&!CH.typeNow&&!CH.poseNow){spriteBust(...a);return}if(!CH.typeNow&&!CH.poseNow){const L=a[4]||{};if(!CH.CF[L.cs]&&!CH.TF[L.tp]&&!CH.BF[L.bt]){CH.poseNow='rest';try{a[2]=a[2]-39*a[3]*.13;sprite(...a)}finally{CH.poseNow=null}return}}CH.sitNow=1;try{sprite(...a)}finally{CH.sitNow=0}}
 /* 새 동작(시트의 17가지 중): 자전거·농구·돗자리 휴식·쟁반·무기 휘두르기·주먹 */
 function spritePose(p,...a){CH.poseNow=p;try{sprite(...a)}finally{CH.poseNow=null}}
 function poseFor(a,moving){const n=Date.now();
-  if(a.swT&&n-a.swT<450)return scene==='park'&&a.mo==='ball'?'bball':'weapon';
-  const pt=a.pushT||(a.push&&a.push.t)||0;if(pt&&n-pt<400)return 'punch';
+  if(a.swT&&n-a.swT<450)return n-a.swT<150?'raise':'weapon';
+  const pt=a.pushT||(a.push&&a.push.t)||0;if(pt&&n-pt<400)return n-pt<140?'raise':'punch';
   if(scene==='park'&&a.mo==='bike')return 'bike';if(scene==='park'&&a.mo==='ball')return moving?'ballrun':'ballhold';if(scene==='park'&&a.mo==='mat')return 'rest';
   if(scene==='cafe'&&a.tray)return 'tray';return null}
 function drawBike(sx,sy,dir,behind){const fx=sx+8*SC,fy=sy+23.6*SC,t=performance.now()/120,OL='#2b2f3a';cx.save();cx.lineWidth=3;cx.strokeStyle=OL;
