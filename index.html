@@ -507,8 +507,8 @@ const PARK_MATS=[{x:136,y:516},{x:964,y:578},{x:1324,y:544}];
 function doSwing(){if(!inGame||seatLock())return;me.swT=Date.now();pushPresence(true)}
 setTimeout(()=>{const b=document.getElementById('swingBtn');if(b)b.addEventListener('click',doSwing)},0);
 /* ===== 옷장: 9층 왼쪽 위 서류장 · 누르면 인벤토리, 칸을 누르면 바로 입기 ===== */
-const CLOSET={x:1157.5,y:1100.0,w:195.0,h:175.0};const WBOARD={x:228.5,y:1103.8,w:143.8,h:146.2};
-const RVT={x:1217,y:1512,w:180,h:50};let GSIGNS=[];
+const CLOSET={x:1160,y:1200,w:190,h:190};const WBOARD={x:235,y:1205,w:130,h:150};
+const RVT={x:1225,y:1645,w:165,h:70};let GSIGNS=[];
 function pxSign(cam,cxw,top,t,fill,key){const P=3;cx.save();cx.font='bold 16px Galmuri11,"Noto Sans KR",sans-serif';const tw=Math.round(cx.measureText(t).width),w=(Math.ceil((tw+28)/P)*P),h=30,bob=Math.round(Math.sin(performance.now()/300+(key==='rv'?1.5:0))*2)*P/3,x=Math.round(cxw-cam.x-w/2),y=Math.round(top-cam.y-h)+bob,K='#0b3a73';
   cx.fillStyle=K;cx.fillRect(x+P,y,w-2*P,h);cx.fillRect(x,y+P,w,h-2*P);
   cx.fillStyle=fill;cx.fillRect(x+P,y+P,w-2*P,h-2*P);
@@ -598,7 +598,7 @@ function paintCloset(){const d=document.getElementById('closet');if(!d)return;fo
 function closeCloset(ok){const d=document.getElementById('closet');if(!d)return;if(!ok&&clOrig){look=clOrig.look;me.swd=clOrig.swd;me.bl=clOrig.bl||0}clOrig=null;d.remove()}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCloset()});
 /* ===== 9층 공지판: TV 오른쪽. 누르면 공지 보기·쓰기 (2주 지나면 사라짐) ===== */
-const BOARD={x:726,y:116,w:240,h:160},BOARD_TTL=14*864e5;let NOTES=[];
+const BOARD={x:615,y:1180,w:180,h:120},BOARD_TTL=14*864e5;let NOTES=[];
 function drawBoard(cam){const x=BOARD.x-cam.x,y=BOARD.y-cam.y,w=BOARD.w,h=BOARD.h;cx.save();
   cx.fillStyle='#2b1f22';cx.fillRect(x-4,y-4,w+8,h+8);cx.fillStyle='#c9925a';cx.fillRect(x,y,w,h);cx.fillStyle='#e4b77f';cx.fillRect(x+5,y+5,w-10,h-10);
   cx.fillStyle='#2b1f22';cx.font='bold 15px Galmuri11,"Noto Sans KR",sans-serif';cx.textAlign='center';cx.textBaseline='top';cx.fillText('📌 공지판',x+w/2,y+12);
@@ -1208,8 +1208,8 @@ const bgOff=document.createElement('canvas');bgOff.width=WW;bgOff.height=WH;
 /* 9층 사무실 배경: 사용자가 준 그림을 그대로 씀 (img/office9.jpg, 1440x860). 안 열리면 예전 픽셀 그림을 씀 */
 const OFF_IMG=new Image();OFF_IMG.src='office9.jpg';
 const DESKS=[{x:120,y:380},{x:600,y:380},{x:1080,y:380}];
-const BRYCE={x:1280,y:1500,dir:'down',fr:0,name:'브라이스',tag:'#3d7bd9',look:{hd:9,hcI:2,skI:0,tp:3,bt:5}};
-const ADV={x:945.0,y:1375.0,dir:'down',fr:0,name:'😡 광고주',tag:'#d6402e',look:{hd:12,hcI:0,skI:0,tp:5,bt:5}};
+const BRYCE={x:1293,y:1628,dir:'down',fr:0,name:'브라이스',tag:'#3d7bd9',look:{hd:9,hcI:2,skI:0,tp:3,bt:5}};
+const ADV={x:940,y:1430,dir:'down',fr:0,name:'😡 광고주',tag:'#d6402e',look:{hd:12,hcI:0,skI:0,tp:5,bt:5}};
 const OBLOCK=[{x:0,y:0,w:110,h:860},{x:1330,y:0,w:110,h:860},{x:0,y:800,w:605,h:60},{x:835,y:800,w:605,h:60},{x:1155,y:250,w:160,h:85},{x:128,y:355,w:52,h:230},{x:205,y:350,w:272,h:122},{x:527,y:340,w:50,h:228},{x:607,y:350,w:278,h:122},{x:922,y:340,w:50,h:228},{x:1020,y:350,w:286,h:122},{x:180,y:625,w:128,h:45},{x:120,y:690,w:30,h:40},{x:190,y:708,w:105,h:62},{x:320,y:620,w:55,h:85},{x:375,y:670,w:98,h:112},{x:297,y:750,w:100,h:55},{x:548,y:735,w:55,h:85},{x:835,y:735,w:55,h:85},{x:988,y:630,w:330,h:135},{x:BRYCE.x-30,y:BRYCE.y-24,w:60,h:32}];
 const maxY=()=>scene==='kr'?WH-14:scene==='ws'?WH-14:scene==='sb'?WH-14:scene==='gn'?756:scene==='park'?WH-10:scene==='room'?wldH()-4:scene==='gangnam'?WH-12:scene==='roof'?WH-20:scene==='home'?WH-16:scene==='office'?WH-24:scene==='floor9'?F9H-16:scene==='cafe'?WH-16:FLOOR_Y;
 (function paintOffice(){return;const g=bgOff.getContext('2d');
@@ -1458,17 +1458,17 @@ function repaintPixel(){
     bigPlant(60,WH-6);bigPlant(WW-60,WH-6);bigPlant(WW/2,WH-6)}
 }
 /* ---- 9층 5팀 좌석: 좌석 배치도 그대로 (창가는 위쪽·오른쪽, 95번은 보나 고정석) ---- */
-const F9H=1777;const bg9=document.createElement('canvas');bg9.width=WW;bg9.height=F9H;
+const F9H=1920;const bg9=document.createElement('canvas');bg9.width=WW;bg9.height=F9H;
 /* 9층 사무실: 사용자 그림(img/office_day.jpg · 17시~6시 office_night.jpg, 1147x860)을 가운데에 놓음. 좌표는 그림 기준으로 잰 값 */
-const S9W=120,S9H=80,S9R=570,S9T=365,DESK9=[],F9X=0;
+const S9W=113,S9H=85,S9R=645,S9T=385,DESK9=[],F9X=0;
 const col9=(x,nums,side,w=S9W,note='')=>nums.forEach((n,i)=>DESK9.push({n,x,y:S9R+i*S9H,w,h:S9H,side,note}));
-col9(90,[72,73,74],'l',105);col9(205,[80,81],'r',100,'카피팀');col9(460,[82,83,84,85,86],'r',120);col9(740,[89,90,91,92,93],'l',120);col9(870,[95,96,97,98,99],'r',112);col9(1155,[101,102,103,104,105],'l',112);
-[87,88,94,100].forEach((n,i)=>DESK9.push({n,x:265+i*217,y:S9T,w:217,h:65,side:'b',note:''}));
+col9(93,[72,73,74],'l',104);col9(212,[80,81],'r',93,'카피팀');col9(462,[82,83,84,85,86],'r',113);col9(742,[89,90,91,92,93],'l',113);col9(872,[95,96,97,98,99],'r',106);col9(1157,[101,102,103,104,105],'l',105);
+[87,88,94,100].forEach((n,i)=>DESK9.push({n,x:268+i*215.5,y:S9T,w:215,h:90,side:'b',note:''}));
 for(const d of DESK9)if(d.n===95){d.lock=true;d.note='보나 고정'}
-window.__seat9At=(x,y)=>SEATS9.find(s=>Math.abs(s.x-x)<3&&Math.abs(s.y-y)<3)||null;const SEATS9=DESK9.map(d=>({x:d.side==='r'?d.x+d.w+27:d.side==='l'?d.x-27:d.x+113,y:d.side==='b'?d.y+d.h+35:d.y+d.h/2+15,lock:!!d.lock,n:d.n,side:d.side}));
-const B9=DESK9.map(d=>({x:d.x-4,y:d.y-4,w:d.w+8,h:d.h+8})).concat([{x:1340.0,y:0.0,w:112.5,h:932.5},{x:1172.5,y:297.5,w:55.0,h:82.5},{x:0.0,y:1065.0,w:818.8,h:162.5},{x:1067.5,y:1065.0,w:375.0,h:162.5},{x:97.5,y:1218.8,w:66.2,h:35.0},{x:228.8,y:1218.8,w:143.8,h:31.2},{x:425.0,y:1250.0,w:70.0,h:30.0},{x:1157.5,y:1231.2,w:195.0,h:52.5},{x:1100,y:1400,w:300,h:160},{x:112,y:1352,w:154,h:44},{x:388,y:1352,w:154,h:44},{x:660,y:1352,w:154,h:44},{x:233,y:1517,w:155,h:44},{x:504,y:1517,w:159,h:44}]);
+window.__seat9At=(x,y)=>SEATS9.find(s=>Math.abs(s.x-x)<3&&Math.abs(s.y-y)<3)||null;const SEATS9=DESK9.map(d=>({x:d.side==='r'?d.x+d.w+27:d.side==='l'?d.x-27:d.x+110,y:d.side==='b'?d.y+d.h+35:d.y+d.h/2+15,lock:!!d.lock,n:d.n,side:d.side}));
+const B9=DESK9.map(d=>({x:d.x-4,y:d.y-4,w:d.w+8,h:d.h+8})).concat([{x:0,y:0,w:1440,h:405},{x:1160,y:380,w:78,h:95},{x:1345,y:380,w:95,h:735},{x:80,y:1122,w:190,h:42},{x:0,y:1163,w:818,h:172},{x:1065,y:1163,w:375,h:172},{x:44,y:1300,w:122,h:68},{x:232,y:1330,w:136,h:30},{x:1160,y:1335,w:190,h:58},{x:1100,y:1520,w:300,h:95},{x:1100,y:1615,w:40,h:105},{x:1225,y:1650,w:165,h:60},{x:1170,y:1725,w:255,h:65},{x:112,y:1465,w:156,h:48},{x:387,y:1465,w:156,h:48},{x:661,y:1465,w:156,h:48},{x:232,y:1645,w:157,h:48},{x:504,y:1645,w:160,h:48},{x:0,y:1775,w:620,h:145},{x:820,y:1775,w:620,h:145}]);
 /* 9층 배경: 사용자가 준 그림을 그대로 씀 (img/f9.jpg). 그림이 안 열리면 아래 픽셀 그리기로 대신함 */
-const F9_IMG=new Image(),F9N_IMG=new Image(),f9Night=()=>{const h=new Date().getHours();return h>=18||h<7};F9N_IMG.src='office_v6_night.jpg';let f9WasNight=f9Night();F9_IMG.onload=F9N_IMG.onload=()=>{try{paintFloor9()}catch(e){}};F9_IMG.src='office_v6.jpg';
+const F9_IMG=new Image(),F9N_IMG=new Image(),f9Night=()=>{const h=new Date().getHours();return h>=18||h<7};F9N_IMG.src='office_v7_night.jpg';let f9WasNight=f9Night();F9_IMG.onload=F9N_IMG.onload=()=>{try{paintFloor9()}catch(e){}};F9_IMG.src='office_v7.jpg';
 setInterval(()=>{const n=f9Night();if(n!==f9WasNight){f9WasNight=n;try{paintFloor9()}catch(e){}}},30000);
 function paintFloor9(){const g=bg9.getContext('2d'),OL='#2b1f22',IM=f9Night()&&F9N_IMG.complete&&F9N_IMG.naturalWidth?F9N_IMG:F9_IMG;if(IM.complete&&IM.naturalWidth){const nt=IM===F9N_IMG;g.fillStyle='#3a3644';g.fillRect(0,0,WW,F9H);g.drawImage(IM,0,0,WW,F9H);return}
   const box=(x,y,w,h,f,lw=3)=>{g.fillStyle=OL;g.fillRect(x-lw,y-lw,w+2*lw,h+2*lw);g.fillStyle=f;g.fillRect(x,y,w,h)};
@@ -2248,7 +2248,7 @@ const GHV=/github\.io$/.test(location.hostname);
 function myHouse(h){return !!h&&(h.uid===uid||(GHV&&h.name===myName))}
 const GN2_IMG=new Image();GN2_IMG.src='gangnam2.jpg';const GN2_H=860,GN2_IH=810,GN3_W=2007,GN_W=2007,SB_DOOR=590;const GN3D=new Image();GN3D.src='gn3_day.jpg';const GN3N=new Image();GN3N.src='gn3_night.jpg';const gnNight=()=>{const h=new Date().getHours();return h>=18||h<6};
 const wldW=()=>scene==='gn'?GN_W:WW,wldH=()=>scene==='floor9'?F9H:scene==='gn'?GN2_H:scene==='room'?Math.max(WH,Math.ceil(25+(206+Math.ceil(Math.max(1,HS.length)/5)*713)*1440/2720+12)):WH;
-const hmMinY=()=>scene==='kr'?0:scene==='ws'?262:scene==='sb'?262:scene==='gn'?702:scene==='home'?60:scene==='room'?120:scene==='park'?292:scene==='floor9'?326:330,hmMaxY=()=>maxY();
+const hmMinY=()=>scene==='kr'?0:scene==='ws'?262:scene==='sb'?262:scene==='gn'?702:scene==='home'?60:scene==='room'?120:scene==='park'?292:scene==='floor9'?420:330,hmMaxY=()=>maxY();
 const hnote=t=>{try{note(String(t).replace(/(?:\p{Extended_Pictographic})(?:\uFE0F|\u200D\p{Extended_Pictographic})*\uFE0F?/gu,'').trim())}catch(e){}};
 /* ===== 돈 · 체력 · 배고픔: 이름별로 이 브라우저에 저장. 처음 만든 캐릭터는 10,000원 ===== */
 const ECO={money:20000,hp:100,full:100,st:0,t:0,name:'',day:'',earned:0,acc:0};const WAGE=4000,WAGE_CAP=32000;const atWork=()=>inGame&&me.wk&&me.pose==='sit'&&((scene==='floor9'&&!me.fsit)||scene==='room'||scene==='home');let lastAct=Date.now();
@@ -2994,7 +2994,7 @@ function frame(t){const dt=Math.min(.05,(t-prevT)/1000);prevT=t;clearTop();
     const mag=Math.hypot(dx,dy);me.moving=mag>0;if(me.moving)window.__lastMv=Date.now();if(me.moving&&me.wk)me.wk=false;
     if(seatLock()&&(me.dance||me.mic||me.stick||me.fake||me.rest||me.laptop||me.sleep)){me.dance=me.mic=me.stick=me.fake=me.rest=me.laptop=me.sleep=false;syncActs();pushPresence(true)}
     if(me.moving&&me.xsit){me.xsit=false;me.pose='';pushPresence(true)}
-    if(me.moving&&me.fsit){me.fsit=false;me.pose='';f9Zone='';for(const p of[{x:me.x,y:1690},{x:me.x,y:1470},{x:1060,y:me.y},{x:1060,y:1690}])if(!blocked(p.x,p.y)){me.x=p.x;me.y=p.y;break}pushPresence(true)}
+    if(me.moving&&me.fsit){me.fsit=false;me.pose='';f9Zone='';for(const p of[{x:me.x,y:1400},{x:1000,y:me.y},{x:940,y:1450},{x:720,y:1700}])if(!blocked(p.x,p.y)){me.x=p.x;me.y=p.y;break}pushPresence(true)}
 if(me.moving&&me.mo==='mat'){me.mo='';pushPresence(true)}
 if(me.moving&&me.csit){me.csit=false;if(me.pose==='sit')me.pose='';pushPresence(true)}
 if(me.moving&&(me.dance||me.fake||me.rest||me.laptop||me.sleep)){me.dance=false;me.fake=false;me.rest=false;me.laptop=false;me.sleep=false;syncActs();pushPresence(true)}
@@ -3023,7 +3023,7 @@ if(me.moving&&(me.dance||me.fake||me.rest||me.laptop||me.sleep)){me.dance=false;
         let h=0;for(const ch of String(k))h=(h*31+ch.charCodeAt(0))>>>0;const w=Math.floor((nw+h%9000)/9000);if((nw+h%9000)%9000<4200)said[k]=MUT[(w+h)%3]}}
     const ts=t/1000;
     const all=[...peers.values()].map(p=>({a:p,me:false})).concat(petEntries(),pet2Entries(),[{a:{...me,name:myName,look},me:true}],scene==='concert'?[]:backDancers(),PROPS.map(p=>({a:p,prop:true})),scene==='floor9'?[{a:BRYCE,npc:'bryce'},{a:ADV,npc:'adv'},...OCC9.map(o=>({a:o,npc:'occ'}))]:scene==='roof'?ROOF_NPC.map(n=>({a:n,npc:'roof'})).concat(idleOf('roof')):(scene==='cafe'||scene==='sb')?idleOf(scene):scene==='park'?[{a:ASTRO,npc:'astro'},...PTREES.map(t=>({a:t,npc:'tree'}))]:scene==='cafe'||scene==='floor9'||scene==='home'||scene==='gangnam'||scene==='room'||scene==='gn'||scene==='sb'||scene==='ws'||scene==='kr'?[]:FANS.map(f=>({a:f,fan:true})).concat(backDancers())).sort((p,q)=>occKey(p)-occKey(q));
-    for(const o of all){const gs=(scene==='gangnam'||scene==='room'||scene==='park')&&o.npc!=='astro'&&o.npc!=='tree';if(gs){const fx0=o.a.x-cam.x,fy0=o.a.y-cam.y,GK=scene==='room'?RM_K:GN_K;cx.save();cx.translate(fx0,fy0);cx.scale(GK,GK);cx.translate(-fx0,-fy0)}try{if(o.pet){drawPet(o.a,cam);continue}if(o.pet2){drawPet2(o.a,cam);continue}if(o.npc==='roof'){drawRoofNpc(o.a,cam);continue}if(o.npc==='idle'){drawIdle(o.a,cam);continue}if(o.npc==='astro'){drawAstro(o.a,cam);continue}if(o.npc==='tree'){drawTree(o.a,cam);continue}if(o.npc==='occ'){drawOcc(o.a,cam);continue}if(o.npc==='bryce'){drawBryce(cam)}else if(o.npc==='adv'){drawAdv(cam)}else if(o.prop){drawProp(o.a,cam)}else if(o.fan){if(o.a.x>cam.x-60&&o.a.x<cam.x+vw+60&&o.a.y>cam.y-40&&o.a.y<cam.y+vh+120)drawFan(o.a,cam,ts)}else drawActor(o.a,o.me,cam,said[o.me?pid:(o.a.pid||o.a.uid)],o.me?!!box.value.trim():o.a.typing)}finally{if(gs)cx.restore()}}
+    for(const o of all){const gs=(scene==='gangnam'||scene==='room'||scene==='park')&&o.npc!=='astro'&&o.npc!=='tree';if(gs){const fx0=o.a.x-cam.x,fy0=o.a.y-cam.y,GK=scene==='room'?RM_K:GN_K;cx.save();cx.translate(fx0,fy0);cx.scale(GK,GK);cx.translate(-fx0,-fy0)}try{if(o.pet){drawPet(o.a,cam);continue}if(o.pet2){drawPet2(o.a,cam);continue}if(o.npc==='roof'){drawRoofNpc(o.a,cam);continue}if(o.npc==='idle'){drawIdle(o.a,cam);continue}if(o.npc==='astro'){drawAstro(o.a,cam);continue}if(o.npc==='tree'){drawTree(o.a,cam);continue}if(o.npc==='occ'){drawOcc(o.a,cam);if(o.a.k==='desk')try{drawMon9(cam)}catch(er){}continue}if(o.npc==='bryce'){drawBryce(cam)}else if(o.npc==='adv'){drawAdv(cam)}else if(o.prop){drawProp(o.a,cam)}else if(o.fan){if(o.a.x>cam.x-60&&o.a.x<cam.x+vw+60&&o.a.y>cam.y-40&&o.a.y<cam.y+vh+120)drawFan(o.a,cam,ts)}else drawActor(o.a,o.me,cam,said[o.me?pid:(o.a.pid||o.a.uid)],o.me?!!box.value.trim():o.a.typing)}finally{if(gs)cx.restore()}}
     if(scene==='cafe')drawLady(cam);
     if(scene==='floor9')drawGameSigns(cam);drawDust(cam);drawExits(cam);drawClickHint(cam);
     drawFx(cam,performance.now());
@@ -3101,7 +3101,7 @@ function drawRoomPose(a,cam,sx,sy){{const fq=furnSeatAt(a.x,a.y);if(fq){if(a.pos
   cx.fillStyle=OL;cx.fillRect(bx-2,by-2,bw+4,bh+4);cx.fillStyle=R.bc;cx.fillRect(bx,by,bw,bh);cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(bx,by,bw,5);cx.fillStyle='rgba(0,0,0,.12)';cx.fillRect(bx,by+bh-5,bw,5)}
   if(!calm){const t=performance.now()/1000;cx.font='14px Galmuri11, sans-serif';cx.textAlign='center';cx.textBaseline='middle';for(let k=0;k<3;k++){const p=(t*.45+k/3)%1;cx.globalAlpha=1-p;cx.fillStyle='#5a6fd0';cx.fillText('z',sx+15*SC+p*16,sy+4*SC-p*34)}cx.globalAlpha=1}}
 /* ===== 우리 애 자랑: 9층 사무실 TV (가장 최근 1장, 1시간 뒤 자동 삭제, 1인 1장) ===== */
-const PET_TTL=3600000,PTV={x:478,y:116,w:240,h:160};let PETS=[],petRender=()=>{},openPet=()=>{};const petImgs=new Map();
+const PET_TTL=3600000,PTV={x:410,y:1180,w:180,h:120};let PETS=[],petRender=()=>{},openPet=()=>{};const petImgs=new Map();
 const curPet=()=>{const n=Date.now();return PETS.find(p=>n-p.t<PET_TTL)||null};
 function petImg(p){const k=p.id+':'+p.t;let im=petImgs.get(k);if(!im){im=new Image();im.src=p.img;petImgs.set(k,im);if(petImgs.size>8)petImgs.delete(petImgs.keys().next().value)}return im}
 function drawPetTV(cam){const X0=PTV.x-cam.x,Y0=PTV.y-cam.y,p=curPet();
@@ -3487,8 +3487,18 @@ function wsShop(){if(!(me.y<520&&Math.abs(me.x-WS_KEEP.x)<240)){hnote('대장장
     const e2=ev.target.closest('[data-eq]');if(e2){const D=swData();D.eq=D.eq===e2.dataset.eq?'':e2.dataset.eq;swSave(D);me.swd=D.eq;pushPresence(true);wsShop()}})}
 
 /* ===== 화인타워 가구 앞뒤: 가구 뒤(위쪽)에 서 있으면 가구가 캐릭터를 가려요 (한강공원 나무처럼) ===== */
-const OCC9=[['desk',262,335,445],['lounge0',102,1300,1396],['lounge1',378,1300,1396],['lounge2',650,1300,1396],['lounge3',222,1470,1561],['lounge4',494,1470,1561],['sofa',1092,1392,1540],['plant',418,1189,1280]].map(([k,x,y,b])=>{const im=new Image();im.src='occ5_'+k+'.png';return{k,im,ox:x,oy:y,x,y:b}});
-for(const o of OCC9){o.imN=new Image();o.imN.src='occ5_'+o.k+'_n.png'}
+/* 위쪽 책상(87·88·94·100) 모니터: 그 자리에서 '일하기' 중이면 화면이 켜져 코드·그래프가 움직임 */
+function drawMon9(cam){const top=DESK9.filter(d=>d.side==='b');if(!top.length)return;const list=[me,...peers.values()];const t=performance.now()/1000;
+  for(const d of top){const sx=d.x+110,sy=d.y+d.h+35;const on=list.some(a=>a&&a.wk&&Math.abs(a.x-sx)<8&&Math.abs(a.y-sy)<8);if(!on)continue;
+    const x=Math.round(d.x+89-cam.x),y=Math.round(394-cam.y),w=58,h=32;cx.save();cx.fillStyle='#0a2340';cx.fillRect(x,y,w,h);
+    const g=cx.createLinearGradient(x,y,x,y+h);g.addColorStop(0,'rgba(90,180,255,.35)');g.addColorStop(1,'rgba(20,60,120,.1)');cx.fillStyle=g;cx.fillRect(x,y,w,h);
+    cx.beginPath();cx.rect(x,y,w,h);cx.clip();const sc=(t*10+d.n*7)%6;
+    for(let i=0;i<7;i++){const ly=y+3+i*5-sc,ln=8+((i*37+d.n*13+Math.floor(t*2+i))%28);cx.fillStyle=['#7CFFB2','#FFD23F','#7CC8FF','#FF8FB8'][(i+d.n)%4];cx.fillRect(x+3,ly,ln,2);cx.fillRect(x+5+ln,ly,4+((i*11)%9),2)}
+    for(let k=0;k<5;k++){const bh=4+Math.round((Math.sin(t*2.2+k*1.3+d.n)*.5+.5)*14);cx.fillStyle='#3cf';cx.fillRect(x+w-24+k*4,y+h-3-bh,3,bh)}
+    if(Math.floor(t*2)%2){cx.fillStyle='#fff';cx.fillRect(x+3,y+h-6,4,2)}cx.restore();
+    cx.save();cx.globalCompositeOperation='lighter';cx.fillStyle='rgba(80,170,255,.16)';cx.fillRect(x-3,y-3,w+6,h+6);cx.restore()}}
+const OCC9=[['desk',266,389,480],['lounge0',104,1416,1515],['lounge1',379,1416,1515],['lounge2',653,1416,1515],['lounge3',224,1596,1695],['lounge4',496,1596,1695],['sofa',1098,1462,1700],['arm',1168,1706,1792],['water',40,1198,1365]].map(([k,x,y,b])=>{const im=new Image();im.src='occ6_'+k+'.png';return{k,im,ox:x,oy:y,x,y:b}});
+for(const o of OCC9){o.imN=new Image();o.imN.src='occ6_'+o.k+'_n.png'}
 function drawOcc(o,cam){const im=f9Night()&&o.imN&&o.imN.complete&&o.imN.naturalWidth?o.imN:o.im;if(im.complete&&im.naturalWidth)cx.drawImage(im,Math.round(o.ox-cam.x),Math.round(o.oy-cam.y))}
 function occKey(o){return o.a.y+(scene==='floor9'&&o.npc!=='occ'&&(o.npc==='bryce'||o.npc==='adv'||(o.a&&o.a.pose))?300:0)}
 
@@ -3594,7 +3604,7 @@ function meMenu(e){const acts=Object.entries(ACT).filter(([k])=>!['rest','stick'
   p.querySelector('[data-x]').addEventListener('click',()=>{saveSm('');closePop()});const bf=p.querySelector('.bnf');if(bf){bf.addEventListener('submit',ev=>{ev.preventDefault();const v=bf.querySelector('input').value.trim();if(v)bonaSend('notice','📢 공지: '+v);closePop()});p.querySelector('[data-b=summon]').addEventListener('click',()=>{bonaSend('summon','📣 전체 소환! '+(SCN[scene]||'')+'(으)로 모여!');closePop()})}p.classList.add('mepop');
   p.addEventListener('change',ev=>{const s=ev.target.closest('select');if(!s)return;const v=s.value;if(s.dataset.sel==='st'){me.st=v;try{localStorage.setItem('t5.st',v)}catch(err){}pushPresence(true)}else if(s.dataset.sel==='ex'){look=cleanLook({...look,ex:+v});store.set('cc.look',JSON.stringify(look));pushPresence(true)}else if(s.dataset.sel==='act'){if(!v){if(cur)setAct(cur[0])}else setAct(v)}closePop()})}
 /* 의자 누르면 '앉기': 9층 사무실 자리 · 재택 방 의자/소파 · 웰스 식탁 의자 */
-const SOFA_F9=[{x:1215,y:1500},{x:1345,y:1500}];const TBL9=[{x:190,y:1343,dir:'down',tbl:1},{x:192,y:1443,dir:'up',tbl:1},{x:466,y:1343,dir:'down',tbl:1},{x:466,y:1443,dir:'up',tbl:1},{x:739,y:1343,dir:'down',tbl:1},{x:739,y:1443,dir:'up',tbl:1},{x:318,y:1509,dir:'down',tbl:1},{x:314,y:1609,dir:'up',tbl:1},{x:590,y:1509,dir:'down',tbl:1},{x:586,y:1609,dir:'up',tbl:1}];
+const SOFA_F9=[{x:1238,y:1628},{x:1348,y:1628}];const TBL9=[{x:190,y:1455,dir:'down',tbl:1},{x:192,y:1573,dir:'up',tbl:1},{x:465,y:1455,dir:'down',tbl:1},{x:465,y:1573,dir:'up',tbl:1},{x:740,y:1455,dir:'down',tbl:1},{x:740,y:1573,dir:'up',tbl:1},{x:313,y:1633,dir:'down',tbl:1},{x:313,y:1753,dir:'up',tbl:1},{x:588,y:1633,dir:'down',tbl:1},{x:588,y:1753,dir:'up',tbl:1}];
 function seatSpots(){if(scene==='floor9')return SEATS9.map(q=>({x:q.x,y:q.y,dir:q.side==='r'?'left':q.side==='l'?'right':'up'})).concat(SOFA_F9.map(q=>({x:q.x,y:q.y,dir:'down',sofa:1}))).concat(TBL9);
   if(scene==='room')return furnSeats();
   if(scene==='sb')return SB_SEATS.filter(q=>!(SEATED.sb||[]).some(n=>n.x===q.x&&n.y===q.y)).map(q=>({x:q.x,y:q.y,dir:q.dir,xs:1,nw:1}));
