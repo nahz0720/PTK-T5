@@ -1140,10 +1140,10 @@ window.__phClick=(wx,wy)=>{if(scene!=='ph')return false;const g=PHG;if(!g||!phSk
   return true};
 /* 그리기: 소품으로 변신한 사람 · 가짜 소품 */
 function phNear(g){let d=1e9;for(const[k,q]of peers){if(q.phr!==g.id||q.prop===''||q.prop==null||phFound(g,q.pid))continue;d=Math.min(d,Math.hypot(me.x-q.x,me.y-q.y))}return d}
-function phHint(g){const d=phNear(g);return d<140?'🔥 바로 근처에 있어요! 흔들리는 소품을 쳐요':d<300?'♨️ 따뜻해요… 가까워요':d<550?'🌤️ 미지근해요':'🧊 차가워요… 여긴 없어요'}
+function phHint(g){const d=phNear(g);return d<220?'👀 가까이 있어요!':'수상한 소품을 찾아요'}
 window.__phDraw=(a,cam,isMe)=>{if(scene!=='ph')return false;const g=PHG;const key=isMe?pid:a.pid;
   if(g&&phFound(g,key)){cx.save();cx.globalAlpha=.45;return 'ghost'}
-  if(a.prop===''||a.prop==null)return false;{let wx=0;if(!isMe&&g&&g.st==='play'&&phSk(g)&&Math.hypot(me.x-a.x,me.y-a.y)<140){const t=performance.now()%1800;if(t<360)wx=Math.round(Math.sin(t/30)*3)}phDrawProp(a.prop,a.x+wx,a.y,cam,isMe?.85:null)}
+  if(a.prop===''||a.prop==null)return false;{let wx=0;if(false){const t=performance.now()%1800;if(t<360)wx=Math.round(Math.sin(t/30)*3)}phDrawProp(a.prop,a.x+wx,a.y,cam,isMe?.85:null)}
   if(g&&!phSk(g)&&phIn(g)){const p=PH_P[+a.prop];if(p){const t=isMe?'나':(a.name||''),x=a.x-cam.x,y=a.y-cam.y-p[4]-6;cx.save();cx.font='bold 11px "Noto Sans KR",sans-serif';const w=cx.measureText(t).width+10;cx.fillStyle='rgba(11,58,115,.75)';cx.fillRect(x-w/2,y-14,w,16);cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y-6);cx.restore()}}
   return true};
 window.__phDecoyEntries=()=>{const g=PHG;if(scene!=='ph'||!g)return[];return phDecoys(g.id).map(d=>({a:d,npc:'phd'}))};
@@ -1181,12 +1181,21 @@ function phRender(){if(!PH)return;const el=PH.el,hud=PH.hud,g=PHG&&PH.rid===PHG.
   const lob=el.querySelector('.rv-lobby'),pl=el.querySelector('.rv-pl'),setB=bt=>{const B=el.querySelector('.rv-bt');if(B.dataset.k!==bt){B.innerHTML=bt;B.dataset.k=bt}};lob.hidden=inRoom;pl.hidden=!inRoom;
   if(!inRoom){const R=phRooms().filter(r=>r.st!=='end');const h=R.length?'<ul>'+R.map(r=>{const host=(r.ps||[])[0],n=(r.ps||[]).length;return r.st==='wait'?'<li class="w"><span>🫥 <b>'+E(host?host.name:'')+'</b>님의 방 '+betTag(r)+'<small>'+n+'/'+PH_MAX+'명 · 기다리는 중</small></span>'+(phIn(r)?'<button type="button" data-own="'+r.id+'">들어가기</button>':'<button type="button" data-join="'+r.id+'">참가하기</button>')+'</li>':'<li class="p"><span>🔒 <b>'+E(host?host.name:'')+'</b>님 외 '+(n-1)+'명 <small>게임 중</small></span></li>'}).join('')+'</ul>':'<p class="rv-empty">지금 열린 방이 없어요</p>';
     if(lob.dataset.k!==h){lob.innerHTML=h;lob.dataset.k=h}el.querySelector('.rv-st').textContent='방 목록';
-    el.querySelector('.rv-note').textContent='술래 1명이 소품으로 변신한 사람을 찾아 가까이 가서 한 대 치면 잡혀요. 들키면 도망가도 돼요! 숨는 시간 30초 · 찾는 시간 5분 · 술래가 가까이 가면 🔥 힌트가 나오고 소품이 살짝 흔들려요. '+PH_MIN+'~'+PH_MAX+'명 · 이기면 '+PH_PRIZE.toLocaleString()+'원';
+    el.querySelector('.rv-note').textContent='술래 1명이 소품으로 변신한 사람을 찾아 가까이 가서 한 대 치면 잡혀요. 들키면 도망가도 돼요! 숨는 시간 30초 · 찾는 시간 5분 · 술래가 가까이 가면 "가까이 있어요!" 힌트가 나와요. 숨은 사람은 술래 위치가 화살표로 보여요. '+PH_MIN+'~'+PH_MAX+'명 · 이기면 '+PH_PRIZE.toLocaleString()+'원';
     setB(betHTML()+'<button type="button" class="rv-new">✨ 새 게임!</button>');return}
   const ph='<div class="ph-ps">'+g.ps.map(p=>'<span>'+(p.pid===g.host?'👑 ':'')+E(p.name)+(p.pid===pid?' (나)':'')+'</span>').join('')+'</div>';if(pl.dataset.k!==ph){pl.innerHTML=ph;pl.dataset.k=ph}
   el.querySelector('.rv-st').textContent=g.st==='end'?'게임 끝':'기다리는 중 '+g.ps.length+'/'+PH_MAX+'명';el.querySelector('.rv-note').textContent=g.st==='end'?(g.note||''):(g.host===pid?PH_MIN+'명 이상 모이면 시작을 눌러요':'방장이 시작하기를 기다려요');
   setB((g.st==='wait'&&g.host===pid?'<button type="button" class="pg-go">▶ 시작하기</button>':'')+'<button type="button" class="rv-q">'+(g.st==='wait'?(g.host===pid?'방 닫기':'방 나가기'):'목록으로')+'</button>')}
 window.phOpen=phOpen;
+
+/* 숨은 사람: 술래 위치 표시 (화면 안이면 머리 위 🔦 술래, 밖이면 화면 가장자리 화살표) */
+(()=>{const el=document.createElement('div');el.id='phSeek';el.hidden=true;document.body.appendChild(el);
+  const st=document.createElement('style');st.textContent='#phSeek{position:fixed;z-index:44;pointer-events:none;transform:translate(-50%,-50%);padding:3px 8px;border-radius:10px;background:#d0243c;color:#fff;border:2px solid #fff;font:800 12px "Noto Sans KR",sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}#phSeek[hidden]{display:none}';document.head.appendChild(st);
+  const loop=()=>{try{const g=PHG;let show=false;if(scene==='ph'&&g&&(g.st==='play'||g.st==='hide')&&!phSk(g)&&phIn(g)){let q=null;for(const[k,v]of peers)if(v.pid===g.sk){q=v;break}
+      if(q){const rc=cv.getBoundingClientRect(),x=rc.left+(q.x-lastCam.x)*zoom,y=rc.top+(q.y-90-lastCam.y)*zoom,m=40,cx0=rc.left+rc.width/2,cy0=rc.top+rc.height/2;
+        if(x>rc.left+m&&x<rc.right-m&&y>rc.top+m&&y<rc.bottom-m){el.textContent='🔦 술래';el.style.left=x+'px';el.style.top=y+'px'}
+        else{const dx=x-cx0,dy=y-cy0,k=Math.min((rc.width/2-m)/Math.abs(dx||1e-6),(rc.height/2-m)/Math.abs(dy||1e-6));const ar=Math.abs(dx)>Math.abs(dy)?(dx>0?'➡️':'⬅️'):(dy>0?'⬇️':'⬆️');el.textContent=ar+' 술래 '+Math.round(Math.hypot(q.x-me.x,q.y-me.y)/10)+'m';el.style.left=(cx0+dx*k)+'px';el.style.top=(cy0+dy*k)+'px'}show=true}}
+    el.hidden=!show}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 
 /* ===== 재택 벽걸이 TV: 방 주인이 사진을 올리면 16:9 화면에 맞춰 보여 줌 (houses/{uid}.tv) ===== */
 const TV_W=136,TV_H=81,TV_X=24;
