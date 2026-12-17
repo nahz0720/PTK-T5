@@ -612,7 +612,7 @@ CH.cosDy=function(C,B,pi,c,w,h){if(!C||!B||!C.naturalWidth||!B.naturalWidth)retu
   const top=im=>{const t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(im,pi*w,c*h,w,h,0,0,w,h);const p=x.getImageData(0,0,w,h).data;
     for(let y=0;y<h;y++){let n=0;for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4;if(p[i+3]<200)continue;const r=p[i];if(r<120)continue;const a=p[i+1]/r,b=p[i+2]/r;if(Math.abs(a-.841)<.06&&Math.abs(b-.706)<.08)n++}if(n>=4)return y}return -1};
   const a=top(B),b=top(C),v=a>=0&&b>=0&&Math.abs(b-a)>6&&Math.abs(b-a)<80?b-a:0;this._cdy.set(k,v);return v};
-const NEWH=[6,12,13,21,23,27,33];
+const NEWH=[6,12,13,21,22,23,27,33];
 CH.compose=function(L){
   const pose=this.poseNow||(this.sitNow||this.typeNow?'kbd':this.walkNow?'walk':'stand'),mir=this.walkNow===2&&!this.sitNow&&!this.poseNow;
   const key=[L.hd,L.skI,L.tp,L.bt,L.cs,pose,mir?1:0,this.shut?1:0,L.ex&&EXP_IMG.complete&&EX2.complete&&EX2.naturalWidth?L.ex:0].join(',');let cv=this.cache.get(key);if(cv)return cv;
