@@ -1458,10 +1458,17 @@ function gamePick(e){if(!inGame)return;const old=document.getElementById('gamePi
   el.querySelector('button').focus()}
 let pickCd=0,ROBBED=null,STEAL=null;
 const WANT_N=7,WANT_MS=3600e3,wantKey=()=>'cc.want.'+myName;
-function wantGet(){try{const o=JSON.parse(localStorage.getItem(wantKey())||'{}');return{n:+o.n||0,t7:+o.t7||0}}catch(e){return{n:0,t7:0}}}
+function wantGet(){try{const o=JSON.parse(localStorage.getItem(wantKey())||'{}');const td=dayKey();if(o.d!==td)return{n:0,t7:0,cf:0,cf2:0,d:td};return{n:+o.n||0,t7:+o.t7||0,cf:+o.cf||0,cf2:+o.cf2||0,d:o.d}}catch(e){return{n:0,t7:0,d:dayKey()}}}
 function wantSet(o){try{localStorage.setItem(wantKey(),JSON.stringify(o))}catch(e){}}
-window.__wantedOn=()=>{const w=wantGet();if(w.t7&&Date.now()-w.t7>WANT_MS){wantSet({n:0,t7:0});return 0}return w.t7?w.n:0};
-function wantedFail(){const w=wantGet();if(w.t7&&Date.now()-w.t7>WANT_MS){w.n=0;w.t7=0;w.cf=0}w.n++;if(w.n>=10&&!w.cf){w.cf=1;setTimeout(()=>{const r=window.__fine?window.__fine(5000):{mn:0,furn:[],it:[]};const by=(r.mn?'돈 '+r.mn.toLocaleString()+'원':'')+(r.furn.length?(r.mn?' + ':'')+'가구 '+r.furn.join(', '):'')+(r.it.length?((r.mn||r.furn.length)?' + ':'')+'아이템 '+r.it.join(', '):'')||'낼 게 없음';const t='🚔 벌금 5,000원! 도둑질 10번 실패 · '+by;if(typeof dangerAlert==='function')dangerAlert(t);else hnote(t);pickLog('🚔 [벌금] '+myName+'님이 도둑질에 10번 실패해서 벌금 5,000원을 냈어요 ('+by+')')},400)}if(w.n>=WANT_N&&!w.t7){w.t7=Date.now();pickLog('🚔 [현상수배] '+myName+'님이 도둑질에 '+w.n+'번 실패해서 현상수배됐어요');hnote('🚔 현상수배됐어요! 1시간 동안 모두에게 얼굴이 보여요')}wantSet(w);pushPresence(true);wantDraw()}
+window.__wantedOn=()=>{const w=wantGet();if(!w.t7||Date.now()-w.t7>WANT_MS)return 0;return w.n};
+function wantedFail(){const w=wantGet(),td=dayKey();if(w.d!==td){w.n=0;w.t7=0;w.cf=0;w.cf2=0;w.d=td}w.n++;
+  const fineAt=(N,amt,flag)=>{if(w.n>=N&&!w[flag]){w[flag]=1;setTimeout(()=>{const r=window.__fine?window.__fine(amt):{mn:0,furn:[],it:[],stk:[],left:0};
+    const parts=[];if(r.mn)parts.push('지갑 '+r.mn.toLocaleString()+'원');if(r.stk&&r.stk.length)parts.push('주식 '+r.stk.join(', ')+' 강제 처분');if(r.furn.length)parts.push('가구 '+r.furn.join(', ')+' 압류');if(r.it.length)parts.push('아이템 '+r.it.join(', ')+' 압류');if(r.left>0)parts.push('못 낸 '+r.left.toLocaleString()+'원은 앞으로 버는 돈에서 빠져요');
+    const by=parts.join(' + ')||'낼 게 없음',t='🚔 벌금 '+amt.toLocaleString()+'원! 도둑질 '+N+'번 실패 · '+by;if(typeof dangerAlert==='function')dangerAlert(t);else hnote(t);pickLog('🚔 [벌금] '+myName+'님이 오늘 도둑질에 '+N+'번 실패해서 벌금 '+amt.toLocaleString()+'원 ('+by+')')},400)}};
+  fineAt(10,5000,'cf');fineAt(20,50000,'cf2');
+  if(w.n>=WANT_N&&(!w.t7||Date.now()-w.t7>WANT_MS)){w.t7=Date.now();pickLog('🚔 [현상수배] '+myName+'님이 오늘 도둑질에 '+w.n+'번 실패해서 현상수배됐어요');hnote('🚔 현상수배됐어요! 1시간 동안 모두에게 얼굴이 보여요')}
+  if(w.n===15)hnote('⚠️ 오늘 도둑질 15번 실패! 20번이면 벌금 50,000원이에요');
+  wantSet(w);pushPresence(true);wantDraw()}
 window.__wantedFail=wantedFail;window.__pickLog=t=>pickLog(t);window.__pickCdGet=()=>pickCd;window.__pickCdSet=v=>{pickCd=v};
 function wantDraw(){if(!inGame)return;let box=document.getElementById('wantedBox');const eco=document.getElementById('ecoBox');if(!eco)return;
   if(!box){box=document.createElement('div');box.id='wantedBox';box.setAttribute('aria-label','현상수배');eco.after(box)}
@@ -3932,11 +3939,13 @@ const finvKey=()=>'cc.finv.'+myName;function finv(){try{const o=JSON.parse(local
 function finvSet(o){try{localStorage.setItem(finvKey(),JSON.stringify(o))}catch(e){}}
 async function saveFurn(h){if(!db||readOnly){hnote('저장 권한이 없어요');return}try{await db.collection('houses').doc(h.uid).update({uid:h.uid,name:h.name,style:h.style,t:h.t,fj:JSON.stringify(h.f||[])})}catch(e){hnote('가구 저장에 실패했어요')}}
 let FPL=null,FPV=null;
-window.__fine=(F)=>{let owe=F;const r={mn:0,furn:[],it:[]};const pm=Math.min(owe,Math.floor(ECO.money));ECO.money-=pm;owe-=pm;r.mn=pm;ecoSave();ecoDraw();
+window.__fine=(F)=>{let owe=F;const r={mn:0,furn:[],it:[],stk:[]};const pm=Math.min(owe,Math.max(0,Math.floor(ECO.money)));ECO.money-=pm;owe-=pm;r.mn=pm;ecoSave();ecoDraw();
+  if(owe>0){try{const o=stkGet();o.a=o.a.filter(x=>{if(owe<=0)return true;owe-=x.amt;const S=STK.find(s=>s.k===x.s);r.stk.push((S?S.n:'?')+' '+x.amt.toLocaleString()+'원');return false});if(owe<0){ECO.money+=-owe;owe=0;ecoSave();ecoDraw()}stkSet(o)}catch(e){}}
   if(owe>0){try{const v=finv();for(const k of Object.keys(v).sort((a,b)=>HFK[a]&&HFK[b]?HFK[a].p-HFK[b].p:0)){while(owe>0&&v[k]>0&&HFK[k]){v[k]--;owe-=HFK[k].p;r.furn.push(HFK[k].n)}if(!v[k])delete v[k];if(owe<=0)break}finvSet(v)}catch(e){}}
   if(owe>0){try{for(const h of HS){if(!myHouse(h)||!(h.f||[]).length)continue;const L=h.f.slice().sort((a,b)=>HFK[a.k].p-HFK[b.k].p);for(const o of L){if(owe<=0)break;h.f=h.f.filter(x=>x!==o);owe-=HFK[o.k].p;r.furn.push(HFK[o.k].n)}saveFurn(h);if(owe<=0)break}}catch(e){}}
   if(owe>0){try{const b=JSON.parse(store.get('cc.bag.'+myName)||'{}');for(const k of Object.keys(b)){const it=(window.__itemP||{})[k]||1000;while(owe>0&&b[k]>0){b[k]--;owe-=it;r.it.push((window.__itemName&&window.__itemName(k))||k)}if(!b[k])delete b[k];if(owe<=0)break}store.set('cc.bag.'+myName,JSON.stringify(b));try{ecoDraw()}catch(e){}}catch(e){}}
-  r.left=Math.max(0,owe);return r};
+  r.left=Math.max(0,owe);if(r.left>0){try{store.set('cc.debt.'+myName,String((+store.get('cc.debt.'+myName)||0)+r.left))}catch(e){}}return r};
+setInterval(()=>{try{if(!inGame)return;const k='cc.debt.'+myName,d=+store.get(k)||0;if(d<=0||ECO.money<1)return;const p=Math.min(d,Math.floor(ECO.money));ECO.money-=p;store.set(k,String(d-p));ecoSave();ecoDraw();hnote('🚔 미납 벌금 '+p.toLocaleString()+'원을 냈어요'+(d-p>0?' · 남은 벌금 '+(d-p).toLocaleString()+'원':' · 벌금 다 냈어요!'))}catch(e){}},5000);
 const furnSell=k=>Math.floor(HFK[k].p/2);
 const furnPrevEl=document.createElement('div');furnPrevEl.id='furnPrev';furnPrevEl.className='hide';furnPrevEl.setAttribute('role','group');furnPrevEl.setAttribute('aria-label','가구 미리보기');
 function furnPrevShow(){if(!FPV){furnPrevEl.classList.add('hide');return}const m=HFK[FPV.k];furnPrevEl.innerHTML='<span>👀 <b>'+m.n+'</b> 미리보기 · '+m.p.toLocaleString()+'원</span><button type="button" data-pv="buy">💳 구매하고 놓기</button><button type="button" data-pv="again">↔ 다른 곳에</button><button type="button" data-pv="no">✕ 안 살래요</button>';furnPrevEl.classList.remove('hide')}
