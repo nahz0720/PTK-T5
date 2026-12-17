@@ -1275,7 +1275,7 @@ const TV_IMGS={};
 function tvImg(h){if(!h.tv)return null;let o=TV_IMGS[h.uid];if(!o||o.src0!==h.tv){o={im:new Image(),src0:h.tv};o.im.src=h.tv;TV_IMGS[h.uid]=o}return o.im.complete&&o.im.naturalWidth?o.im:null}
 window.__tvDraw=(h,i,cam)=>{const mine=myHouse(h);if(!h.tv&&!mine)return;const r=tvRect(i),p=rp(i,r.x,r.y),K=RW_K,X=Math.round(p.x-cam.x),Y=Math.round(p.y-cam.y),W=Math.round(r.w*K),H=Math.round(r.h*K),b=Math.max(3,Math.round(4*K));
   cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(X+3,Y+4,W,H);cx.fillStyle='#202027';cx.fillRect(X,Y,W,H);cx.fillStyle='#34343e';cx.fillRect(X,Y,W,2);
-  const im=tvImg(h);if(im){cx.drawImage(im,X+b,Y+b,W-2*b,H-2*b)}else{cx.fillStyle='#0f1420';cx.fillRect(X+b,Y+b,W-2*b,H-2*b);cx.fillStyle='#8fb6ff';cx.font='700 10px Galmuri14,Jua,sans-serif';cx.textAlign='center';cx.fillText('📺 사진 올리기',X+W/2,Y+H/2+4);cx.textAlign='left'}
+  const im=tvImg(h);if(im){cx.drawImage(im,X+b,Y+b,W-2*b,H-2*b)}else{cx.fillStyle='#0f1420';cx.fillRect(X+b,Y+b,W-2*b,H-2*b);cx.fillStyle='#8fb6ff';cx.font='700 10px Galmuri14,Jua,sans-serif';cx.textAlign='center';cx.fillText('📺 사진 올리기',X+W/2,Y+H/2+4);cx.textAlign='center'}
   cx.fillStyle='rgba(255,255,255,.08)';cx.fillRect(X+b,Y+b,Math.round((W-2*b)*.35),2);cx.fillStyle='#ff4b4b';cx.fillRect(X+W-b-3,Y+H-b+1,2,2)};
 function tvFit(file){return new Promise((ok,no)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);const c=document.createElement('canvas');c.width=640;c.height=360;const g=c.getContext('2d'),s=Math.max(640/im.naturalWidth,360/im.naturalHeight),w=im.naturalWidth*s,hh=im.naturalHeight*s;g.fillStyle='#000';g.fillRect(0,0,640,360);g.drawImage(im,(640-w)/2,(360-hh)/2,w,hh);let q=.85,d=c.toDataURL('image/jpeg',q);while(d.length>220000&&q>.4){q-=.1;d=c.toDataURL('image/jpeg',q)}ok(d)};im.onerror=()=>{URL.revokeObjectURL(u);no()};im.src=u})}
 function tvOpen(i){const h=HS[i];if(!h)return;const mine=myHouse(h);let d=document.getElementById('tvDlg');if(d)d.remove();d=document.createElement('div');d.id='tvDlg';d.setAttribute('role','dialog');
@@ -3608,7 +3608,7 @@ function drawHouses(cam){const K=RW_K,P=16;cx.textAlign='center';
     if(ok)cx.drawImage(ROOM_IMG,(RX0[st%5]-P)*K,(RY0[Math.floor(st/5)]-P)*K,(474+2*P)*K,(590+2*P)*K,p.x-P*K-cam.x,p.y-P*K-cam.y,(474+2*P)*K,(590+2*P)*K);
     drawFurn(h,i,cam);window.__tvDraw&&window.__tvDraw(h,i,cam);
     const t=h.name+'네 집',mx=p.x+237*K-cam.x,ty=p.y-P*K-14-cam.y;cx.font='700 15px Galmuri14,Jua,sans-serif';const w=cx.measureText(t).width+18;(window.__hlab||(window.__hlab=[]))[i]={x:mx+cam.x+w*.62+14,y:ty+cam.y};
-    cx.fillStyle='#2b1f22';cx.fillRect(mx-w/2-3,ty-14,w+6,28);cx.fillStyle=myHouse(h)?'#ffd23f':'#fff8e7';cx.fillRect(mx-w/2,ty-11,w,22);cx.fillStyle='#2b1f22';cx.fillText(t,mx,ty+5)});
+    cx.fillStyle='#2b1f22';cx.fillRect(mx-w/2-3,ty-14,w+6,28);cx.fillStyle=myHouse(h)?'#ffd23f':'#fff8e7';cx.fillRect(mx-w/2,ty-11,w,22);cx.fillStyle='#2b1f22';cx.textAlign='center';cx.textBaseline='alphabetic';cx.fillText(t,mx,ty+5)});
   cx.textAlign='left'}
 function roomAt(x,y){for(let i=0;i<HS.length;i++){const p=rl(i,x,y);if(p.x>=0&&p.x<=474&&p.y>=0&&p.y<=590)return i}return -1}
 function roomBlocked(x,y){const i=roomAt(x,y);if(i<0)return true;const p=rl(i,x,y),R=RS(i);
