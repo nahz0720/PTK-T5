@@ -612,6 +612,7 @@ CH.cosDy=function(C,B,pi,c,w,h){if(!C||!B||!C.naturalWidth||!B.naturalWidth)retu
   const top=im=>{const t=document.createElement('canvas');t.width=w;t.height=h;const x=t.getContext('2d',{willReadFrequently:true});x.drawImage(im,pi*w,c*h,w,h,0,0,w,h);const p=x.getImageData(0,0,w,h).data;
     for(let y=0;y<h;y++){let n=0;for(let xx=0;xx<w;xx++){const i=(y*w+xx)*4;if(p[i+3]<200)continue;const r=p[i];if(r<120)continue;const a=p[i+1]/r,b=p[i+2]/r;if(Math.abs(a-.841)<.06&&Math.abs(b-.706)<.08)n++}if(n>=4)return y}return -1};
   const a=top(B),b=top(C),v=a>=0&&b>=0&&Math.abs(b-a)>6&&Math.abs(b-a)<80?b-a:0;this._cdy.set(k,v);return v};
+const NEWH=[6,12,13,23,27];
 CH.compose=function(L){
   const pose=this.poseNow||(this.sitNow||this.typeNow?'kbd':this.walkNow?'walk':'stand'),mir=this.walkNow===2&&!this.sitNow&&!this.poseNow;
   const key=[L.hd,L.skI,L.tp,L.bt,L.cs,pose,mir?1:0,this.shut?1:0,L.ex&&EXP_IMG.complete&&EX2.complete&&EX2.naturalWidth?L.ex:0].join(',');let cv=this.cache.get(key);if(cv)return cv;
@@ -619,12 +620,12 @@ CH.compose=function(L){
   cv=document.createElement('canvas');cv.width=w*3;cv.height=h;const g=cv.getContext('2d',{willReadFrequently:true});
   const t=this._t||(this._t=document.createElement('canvas'));t.width=w;t.height=h;const tg=t.getContext('2d',{willReadFrequently:true});
   let miss=false;const get=n=>{if(!n)return null;const im=this.I(n);if(!im)miss=true;return im};
-  const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<33&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?([6,12,13].includes(L.hd)?'h'+L.hd+'n':'h'+L.hd):null;
+  const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<33&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?(NEWH.includes(L.hd)?'h'+L.hd+'n':'h'+L.hd):null;
   const B=get((!cf&&!tf&&!bf)?'base4':'base'),C=get(cf),T=get(tf),Bt=get(bf),Hh=get(hf);
   const skc=this.SKINC[L.skI]?.[1],sk=skc?[parseInt(skc.slice(1,3),16),parseInt(skc.slice(3,5),16),parseInt(skc.slice(5,7),16)]:null;
   for(let c=0;c<3;c++){tg.clearRect(0,0,w,h);const hdy=cf&&pose==='kbd'?this.cosDy(C,B,pi,c,w,h):0,d=(im,row,oy)=>{if(im)tg.drawImage(im,pi*w,row*h,w,h,0,oy||0,w,h)};
     if(Hh&&Hh.naturalHeight>=h*9)d(Hh,c+6,hdy);
-    if(cf){if(c===1&&Hh&&C&&CH_HOODS.includes(L.hd))hoodBase(tg,C,Hh,pi,w,h,hdy);else d(C,c)}else{if(c===1&&Hh&&B&&CH_HOODS.includes(L.hd))hoodBase(tg,B,Hh,pi,w,h);else d(B,c);if(tf)d(T,c*2);if(bf)d(Bt,c)}
+    if(cf){if(c===1&&Hh&&C&&CH_HOODS.includes(L.hd)&&!NEWH.includes(L.hd))hoodBase(tg,C,Hh,pi,w,h,hdy);else d(C,c)}else{if(c===1&&Hh&&B&&CH_HOODS.includes(L.hd)&&!NEWH.includes(L.hd))hoodBase(tg,B,Hh,pi,w,h);else d(B,c);if(tf)d(T,c*2);if(bf)d(Bt,c)}
     if(sk){const D=tg.getImageData(0,0,w,h),p=D.data;for(let i=0;i<p.length;i+=4){if(p[i+3]<10)continue;const r=p[i];if(r<60)continue;const a=p[i+1]/r,b=p[i+2]/r;
       if(Math.abs(a-.841)<.045&&Math.abs(b-.706)<.06){const f=r/252;p[i]=sk[0]*f;p[i+1]=sk[1]*f;p[i+2]=sk[2]*f}}tg.putImageData(D,0,0)}
     if(tf)d(T,c*2+1);if(Hh&&cf&&B){const E0=this.M.eyes[pose],ey=Math.round((E0?E0[0][1]:150)+hdy-6),m=this._m||(this._m=document.createElement('canvas'));m.width=w;m.height=h;const mg=m.getContext('2d');mg.clearRect(0,0,w,h);for(let dx=-8;dx<=8;dx+=2)for(let dy=-8;dy<=2;dy+=2)mg.drawImage(B,pi*w,c*h,w,h,dx,dy+hdy,w,h);mg.globalCompositeOperation='destination-out';mg.drawImage(B,pi*w,c*h,w,h,0,hdy,w,h);mg.globalCompositeOperation='destination-in';mg.fillRect(0,0,w,Math.max(0,ey));mg.globalCompositeOperation='source-over';tg.globalCompositeOperation='destination-out';tg.drawImage(m,0,0);tg.globalCompositeOperation='source-over'}if(Hh){tg.globalCompositeOperation='destination-out';if(!(c===2&&(L.hd===27||L.hd===28||L.hd===29)))d(Hh,c+3,hdy);tg.globalCompositeOperation='source-over';d(Hh,c,hdy)}
