@@ -619,7 +619,7 @@ CH.compose=function(L){
   cv=document.createElement('canvas');cv.width=w*3;cv.height=h;const g=cv.getContext('2d',{willReadFrequently:true});
   const t=this._t||(this._t=document.createElement('canvas'));t.width=w;t.height=h;const tg=t.getContext('2d',{willReadFrequently:true});
   let miss=false;const get=n=>{if(!n)return null;const im=this.I(n);if(!im)miss=true;return im};
-  const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<33&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?'h'+L.hd:null;
+  const cf=this.CF[L.cs]||null,tf=cf?null:this.TF[L.tp],bf=cf?null:this.BF[L.bt],hf=(L.hd>=0&&L.hd<33&&L.hd!==30&&!this.NOHAIR.includes(L.cs))?(L.hd===12?'h12n':'h'+L.hd):null;
   const B=get((!cf&&!tf&&!bf)?'base4':'base'),C=get(cf),T=get(tf),Bt=get(bf),Hh=get(hf);
   const skc=this.SKINC[L.skI]?.[1],sk=skc?[parseInt(skc.slice(1,3),16),parseInt(skc.slice(3,5),16),parseInt(skc.slice(5,7),16)]:null;
   for(let c=0;c<3;c++){tg.clearRect(0,0,w,h);const hdy=cf&&pose==='kbd'?this.cosDy(C,B,pi,c,w,h):0,d=(im,row,oy)=>{if(im)tg.drawImage(im,pi*w,row*h,w,h,0,oy||0,w,h)};
