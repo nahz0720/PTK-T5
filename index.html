@@ -156,7 +156,7 @@ html body #sideBtns button{flex:0 0 auto!important;width:58px!important;height:5
   background:radial-gradient(circle at 35% 30%,#ffffff 0%,#dff1ff 45%,#9fd0f5 100%)!important;border:3px solid #0b3a73!important;box-shadow:0 4px 0 #0b3a73,inset 0 -3px 0 rgba(11,58,115,.18)!important;transition:transform .06s,box-shadow .06s}
 html body #sideBtns button:hover{background:radial-gradient(circle at 35% 30%,#fff 0%,#fff6c8 45%,#ffd23f 100%)!important}
 html body #sideBtns button:active{transform:translateY(3px);box-shadow:0 1px 0 #0b3a73,inset 0 2px 0 rgba(11,58,115,.2)!important}
-html body #sideBtns button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}#sideBtns button span{font-size:22px!important}#sideBtns .sb-n{top:-2px!important;right:-2px!important;border:2px solid #fff}</style></head>
+html body #sideBtns button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}#sideBtns button span{font-size:22px!important}#sideBtns .sb-n{top:-2px!important;right:-2px!important;border:2px solid #fff}</style><style>.seat9[data-side=b],.seat9[data-side=b][data-st]{place-items:end end!important;padding:0 2px 4px 0!important}.seat9[data-side=b][data-st=mine] .chip,.seat9[data-side=b][data-st=taken] .chip{height:28px;font-size:16px;padding:0 9px;max-width:46%}</style></head>
 <body>
 
 <style>
@@ -447,7 +447,7 @@ CH.compose=function(L){
     if(cf)d(C,c);else{if(c===1&&Hh&&B&&CH_HOODS.includes(L.hd))hoodBase(tg,B,Hh,pi,w,h);else d(B,c);if(tf)d(T,c*2);if(bf)d(Bt,c)}
     if(sk){const D=tg.getImageData(0,0,w,h),p=D.data;for(let i=0;i<p.length;i+=4){if(p[i+3]<10)continue;const r=p[i];if(r<60)continue;const a=p[i+1]/r,b=p[i+2]/r;
       if(Math.abs(a-.841)<.045&&Math.abs(b-.706)<.06){const f=r/252;p[i]=sk[0]*f;p[i+1]=sk[1]*f;p[i+2]=sk[2]*f}}tg.putImageData(D,0,0)}
-    if(tf)d(T,c*2+1);if(Hh){tg.globalCompositeOperation='destination-out';d(Hh,c+3,hdy);tg.globalCompositeOperation='source-over';d(Hh,c,hdy)}
+    if(tf)d(T,c*2+1);if(Hh&&cf&&B){const E0=this.M.eyes[pose],ey=Math.round((E0?E0[0][1]:150)+hdy-6),m=this._m||(this._m=document.createElement('canvas'));m.width=w;m.height=h;const mg=m.getContext('2d');mg.clearRect(0,0,w,h);for(let dx=-8;dx<=8;dx+=2)for(let dy=-8;dy<=2;dy+=2)mg.drawImage(B,pi*w,c*h,w,h,dx,dy+hdy,w,h);mg.globalCompositeOperation='destination-out';mg.drawImage(B,pi*w,c*h,w,h,0,hdy,w,h);mg.globalCompositeOperation='destination-in';mg.fillRect(0,0,w,Math.max(0,ey));mg.globalCompositeOperation='source-over';tg.globalCompositeOperation='destination-out';tg.drawImage(m,0,0);tg.globalCompositeOperation='source-over'}if(Hh){tg.globalCompositeOperation='destination-out';d(Hh,c+3,hdy);tg.globalCompositeOperation='source-over';d(Hh,c,hdy)}
     if(mir&&c!==1){g.save();g.translate(c*w+w,0);g.scale(-1,1);g.drawImage(t,0,0);g.restore()}else g.drawImage(t,c*w,0)}
   const E=this.M.eyes[pose],k=1.3125,CIG=L.ex===11,XE=L.ex>=5&&L.ex<=10&&!this.shut&&EX2.complete&&EX2.naturalWidth>0,XR=L.ex-5,SEy=SIDE_EYE[pose];
   if(CIG&&!this.shut){const P=(x,y,ww,hh,c)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),ww,hh)};
@@ -598,7 +598,7 @@ function paintCloset(){const d=document.getElementById('closet');if(!d)return;fo
 function closeCloset(ok){const d=document.getElementById('closet');if(!d)return;if(!ok&&clOrig){look=clOrig.look;me.swd=clOrig.swd;me.bl=clOrig.bl||0}clOrig=null;d.remove()}
 addEventListener('keydown',e=>{if(e.key==='Escape')closeCloset()});
 /* ===== 9층 공지판: TV 오른쪽. 누르면 공지 보기·쓰기 (2주 지나면 사라짐) ===== */
-const BOARD={x:615,y:1180,w:180,h:120},BOARD_TTL=14*864e5;let NOTES=[];
+const BOARD={x:727,y:162,w:160,h:120},BOARD_TTL=14*864e5;let NOTES=[];
 function drawBoard(cam){const x=BOARD.x-cam.x,y=BOARD.y-cam.y,w=BOARD.w,h=BOARD.h;cx.save();
   cx.fillStyle='#2b1f22';cx.fillRect(x-4,y-4,w+8,h+8);cx.fillStyle='#c9925a';cx.fillRect(x,y,w,h);cx.fillStyle='#e4b77f';cx.fillRect(x+5,y+5,w-10,h-10);
   cx.fillStyle='#2b1f22';cx.font='bold 15px Galmuri11,"Noto Sans KR",sans-serif';cx.textAlign='center';cx.textBaseline='top';cx.fillText('📌 공지판',x+w/2,y+12);
@@ -2248,7 +2248,7 @@ const GHV=/github\.io$/.test(location.hostname);
 function myHouse(h){return !!h&&(h.uid===uid||(GHV&&h.name===myName))}
 const GN2_IMG=new Image();GN2_IMG.src='gangnam2.jpg';const GN2_H=860,GN2_IH=810,GN3_W=2007,GN_W=2007,SB_DOOR=590;const GN3D=new Image();GN3D.src='gn3_day.jpg';const GN3N=new Image();GN3N.src='gn3_night.jpg';const gnNight=()=>{const h=new Date().getHours();return h>=18||h<6};
 const wldW=()=>scene==='gn'?GN_W:WW,wldH=()=>scene==='floor9'?F9H:scene==='gn'?GN2_H:scene==='room'?Math.max(WH,Math.ceil(25+(206+Math.ceil(Math.max(1,HS.length)/5)*713)*1440/2720+12)):WH;
-const hmMinY=()=>scene==='kr'?0:scene==='ws'?262:scene==='sb'?262:scene==='gn'?702:scene==='home'?60:scene==='room'?120:scene==='park'?292:scene==='floor9'?420:330,hmMaxY=()=>maxY();
+const hmMinY=()=>scene==='kr'?0:scene==='ws'?262:scene==='sb'?262:scene==='gn'?702:scene==='home'?60:scene==='room'?120:scene==='park'?292:scene==='floor9'?452:330,hmMaxY=()=>maxY();
 const hnote=t=>{try{note(String(t).replace(/(?:\p{Extended_Pictographic})(?:\uFE0F|\u200D\p{Extended_Pictographic})*\uFE0F?/gu,'').trim())}catch(e){}};
 /* ===== 돈 · 체력 · 배고픔: 이름별로 이 브라우저에 저장. 처음 만든 캐릭터는 10,000원 ===== */
 const ECO={money:20000,hp:100,full:100,st:0,t:0,name:'',day:'',earned:0,acc:0};const WAGE=4000,WAGE_CAP=32000;const atWork=()=>inGame&&me.wk&&me.pose==='sit'&&((scene==='floor9'&&!me.fsit)||scene==='room'||scene==='home');let lastAct=Date.now();
@@ -3101,7 +3101,7 @@ function drawRoomPose(a,cam,sx,sy){{const fq=furnSeatAt(a.x,a.y);if(fq){if(a.pos
   cx.fillStyle=OL;cx.fillRect(bx-2,by-2,bw+4,bh+4);cx.fillStyle=R.bc;cx.fillRect(bx,by,bw,bh);cx.fillStyle='rgba(255,255,255,.35)';cx.fillRect(bx,by,bw,5);cx.fillStyle='rgba(0,0,0,.12)';cx.fillRect(bx,by+bh-5,bw,5)}
   if(!calm){const t=performance.now()/1000;cx.font='14px Galmuri11, sans-serif';cx.textAlign='center';cx.textBaseline='middle';for(let k=0;k<3;k++){const p=(t*.45+k/3)%1;cx.globalAlpha=1-p;cx.fillStyle='#5a6fd0';cx.fillText('z',sx+15*SC+p*16,sy+4*SC-p*34)}cx.globalAlpha=1}}
 /* ===== 우리 애 자랑: 9층 사무실 TV (가장 최근 1장, 1시간 뒤 자동 삭제, 1인 1장) ===== */
-const PET_TTL=3600000,PTV={x:410,y:1180,w:180,h:120};let PETS=[],petRender=()=>{},openPet=()=>{};const petImgs=new Map();
+const PET_TTL=3600000,PTV={x:553,y:162,w:160,h:120};let PETS=[],petRender=()=>{},openPet=()=>{};const petImgs=new Map();
 const curPet=()=>{const n=Date.now();return PETS.find(p=>n-p.t<PET_TTL)||null};
 function petImg(p){const k=p.id+':'+p.t;let im=petImgs.get(k);if(!im){im=new Image();im.src=p.img;petImgs.set(k,im);if(petImgs.size>8)petImgs.delete(petImgs.keys().next().value)}return im}
 function drawPetTV(cam){const X0=PTV.x-cam.x,Y0=PTV.y-cam.y,p=curPet();
