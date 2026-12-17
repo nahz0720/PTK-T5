@@ -336,7 +336,7 @@ html body #gbBtn:hover{background:#ffe9a8!important}
 #dlBet p{margin:6px 0 12px;font-size:12px;font-weight:500;color:#2b3a55}#dlBet .db-v{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #dlBet button{min-height:38px;border:2px solid #0b3a73;border-radius:10px;background:#fff;color:#0b3a73;font:800 13px "Noto Sans KR",sans-serif;cursor:pointer}
 #dlBet button:hover:not(:disabled){background:#fff6c8}#dlBet button:disabled{opacity:.4;cursor:default}#dlBet .db-x{margin-top:10px;width:100%;background:#f1f4f8}
-</style></head>
+</style><style>#trayTip{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:45;padding:8px 16px;background:#fff8e7;border:3px solid #2b1f22;color:#2b1f22;font:700 14px Galmuri14,Jua,"Noto Sans KR",sans-serif;box-shadow:0 3px 0 rgba(43,31,34,.35);animation:ttBob 1.2s ease-in-out infinite;pointer-events:none}#trayTip[hidden]{display:none}@keyframes ttBob{50%{transform:translate(-50%,-3px)}}</style></head>
 <body>
 
 <style>
@@ -1468,6 +1468,8 @@ window.__dlBusy=()=>!!me.dlr;
 window.__dlClickMe=()=>{if(!dlLive())return false;dlAct('h');return true};
 
 setInterval(()=>{try{if(!inGame||scene!=='floor9'||me.dlr||(typeof HOSP!=='undefined'&&HOSP))return;if(me.y>F9H-44&&me.x>610&&me.x<830){setScene('roof');me.x=720;me.y=700;me.dir='up';me.tx=null;pushPresence(true);hnote('🌤️ 옥상으로 나왔어요')}}catch(e){}},200);
+window.__trayTip=()=>{hnote('🍱 식판을 받았어요! 테이블 옆 빈 의자로 가서 앉아야 먹을 수 있어요');let t=document.getElementById('trayTip');if(!t){t=document.createElement('div');t.id='trayTip';t.setAttribute('role','status');document.body.appendChild(t)}t.textContent='🪑 빈 의자로 가서 앉으면 먹어요';t.hidden=false;
+  clearInterval(window.__trayTipIv);window.__trayTipIv=setInterval(()=>{if(scene!=='cafe'||!me.tray||me.pose==='eat'){t.hidden=true;clearInterval(window.__trayTipIv)}},400)};
 /* ===== 소매치기 ===== */
 function gameCounts(el){if(!db)return;const now=Date.now(),fresh=t=>typeof t==='number'&&now-t<600000;const C={cm:0,rv:0,ak:0,bg:0,ph:0,dl:0};
   for(const p of lastPlayers||[]){const s=p&&(p.state||p.presence||p.data||p)||{};if(s.cm&&!s.gone&&typeof s.t==='number'&&now-s.t<45000)C.cm++}
@@ -2086,9 +2088,9 @@ function giftList(){const sel=$('giftTo');if(!sel)return;const now=Date.now(),se
 $('ladyBtn').addEventListener('click',openLady);
 $('dlg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.food!==undefined&&$('giftTo')&&$('giftTo').value){const i=+b.dataset.food,to=$('giftTo').value,tn=($('giftTo').selectedOptions[0]||{}).textContent.replace(/^🎁 |님에게 선물$/g,'');if(!ecoPay(FOOD_FX[i][2]))return;$('dlg').classList.add('hide');me.gift={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),to,f:i,t:Date.now()};pushPresence(true);hnote('🎁 '+tn+'님에게 '+FOODS[i]+'을(를) 선물했어요');if(window.__pickLog)window.__pickLog('🎁 [선물] '+myName+'님이 '+tn+'님에게 '+FOODS[i]+'을(를) 선물했어요');return}
-   if(b.dataset.food!==undefined){const i=+b.dataset.food,t=FOODS[i]+' 주세요';if($('takeOut')&&$('takeOut').checked){if(!ecoPay(FOOD_FX[i][2]))return;window.__bagAdd&&window.__bagAdd('f'+i);hnote('🥡 '+FOODS[i]+' 포장! 상태창 아이템 칸을 누르면 먹어요');return}if(!ecoPay(FOOD_FX[i][2]))return;$('dlg').classList.add('hide');me.tray='m'+i;pushPresence(true);ladyLocal={text:t,t:Date.now()};if(db&&uid&&!readOnly){box.value=t;$('sendForm').requestSubmit()}return}
+   if(b.dataset.food!==undefined){const i=+b.dataset.food,t=FOODS[i]+' 주세요';if($('takeOut')&&$('takeOut').checked){if(!ecoPay(FOOD_FX[i][2]))return;window.__bagAdd&&window.__bagAdd('f'+i);hnote('🥡 '+FOODS[i]+' 포장! 상태창 아이템 칸을 누르면 먹어요');return}if(!ecoPay(FOOD_FX[i][2]))return;$('dlg').classList.add('hide');me.tray='m'+i;pushPresence(true);window.__trayTip&&window.__trayTip();ladyLocal={text:t,t:Date.now()};if(db&&uid&&!readOnly){box.value=t;$('sendForm').requestSubmit()}return}
   const say=b.dataset.say;if(say&&!ecoPay(3000))return;$('dlg').classList.add('hide');if(!say)return;
-  me.tray=say.includes('많이')?'big':'small';pushPresence(true);ladyLocal={text:say,t:Date.now()};if(db&&uid&&!readOnly){box.value=say;$('sendForm').requestSubmit()}});
+  me.tray=say.includes('많이')?'big':'small';pushPresence(true);window.__trayTip&&window.__trayTip();ladyLocal={text:say,t:Date.now()};if(db&&uid&&!readOnly){box.value=say;$('sendForm').requestSubmit()}});
 function ladyLine(){const now=Date.now();let line=null;if(isBanned('lady')){$('dlg').classList.add('hide');return '😤 말 걸지 마! '+banLeft('lady')}const chk=t=>{const fi=FOODS.findIndex(f=>t===f+' 주세요');if(fi>=0)line=FOODS[fi]+' 나왔다~ 맛있게 먹어!';else if(t==='__eat')line='많이 먹어라';else if(/많이/.test(t))line='아이고~ 많이 먹어! 듬뿍 담았어';else if(/조금/.test(t))line='그래~ 남기지 말고 먹어'};
   for(const m of msgs)if(now-m.t<5000)chk(m.text);if(ladyLocal&&now-ladyLocal.t<5000)chk(ladyLocal.text);
   if(spills.some(s=>performance.now()-s.t0<4000))line='아이고 이걸 어쩌!! 다시 받아 가~';
