@@ -1122,7 +1122,7 @@ function phBet(g){const v=+g.bet||0;if(!v||!phIn(g))return;const id=g.id;
 function phPrize(g){if(!g||g.st!=='end'||!(g.win||[]).includes(pid))return;const k='ph.w.'+g.id;if(store.get(k))return;store.set(k,'1');ECO.money+=PH_PRIZE;ecoSave();ecoDraw();hnote('🏆 숨바꼭질 승리! 상금 '+PH_PRIZE.toLocaleString()+'원')}
 /* 시간: 방장 또는 술래 화면이 처리 */
 function phTick(){const g=PHG;if(!g||!phIn(g))return;const now=pgNow(),boss=g.host===pid||g.sk===pid;if(g.spot&&g.spot[0]===pid&&now-g.spot[1]<1500&&PH.sp!==g.spot[1]){PH.sp=g.spot[1];hnote('👀 술래가 눈치챘어요! 도망가요!')}
-  if(g.st==='hide'&&now>g.tEnd&&boss&&PH.lt!==g.tEnd){PH.lt=g.tEnd;phSave({...g,st:'play',tEnd:now+PH_PLAY*1000,note:'🔦 찾기 시작! 술래는 수상한 소품을 눌러요 (헛손질 '+PH_MISS+'번이면 패배)'})}
+  if(g.st==='hide'&&now>g.tEnd&&boss&&PH.lt!==g.tEnd){PH.lt=g.tEnd;phSave({...g,st:'play',tEnd:now+PH_PLAY*1000,note:'🔦 찾기 시작! 술래는 수상한 소품 가까이 가서 눌러요'})}
   else if(g.st==='play'&&now>g.tEnd&&boss&&PH.lt!==g.tEnd){PH.lt=g.tEnd;phEnd(g,phHiders(g).filter(p=>!phFound(g,p.pid)).map(p=>p.pid),'⏰ 시간 끝! 끝까지 숨은 사람 승리')}
   /* 내 상태 맞추기: 게임 중이면 숨바꼭질 맵으로, 끝나면 돌아가기 */
   if((g.st==='hide'||g.st==='play')){if(scene!=='ph'){setScene('ph');const r=phRng(g.id+pid),s=phSpot(r);me.x=s.x;me.y=s.y}me.phr=g.id;
@@ -1136,13 +1136,14 @@ window.__phClick=(wx,wy)=>{if(scene!=='ph')return false;const g=PHG;if(!g||!phSk
     if(!near(q.x,q.y)){hnote('👀 수상한데… 가까이 가서 한 대 쳐야 잡혀요!');if(!g.spot||g.spot[0]!==q.pid||pgNow()-g.spot[1]>4000)phSave({...g,spot:[q.pid,pgNow()]});return true}
     swing();const found=(g.found||[]).concat(q.pid);
     if(found.length>=phHiders(g).length)phEnd({...g,found},[g.sk],'🎉 모두 잡았어요! 술래 '+myName+'님 승리');else phSave({...g,found,note:'👊 '+nm+'님을 잡았어요! ('+found.length+'/'+phHiders(g).length+')'});return true}}
-  for(const d of phDecoys(g.id))if(phHit(d.k,d.x,d.y,wx,wy)){if(!near(d.x,d.y)){hnote('너무 멀어요. 가까이 가서 쳐요!');return true}swing();const miss=(g.miss||0)+1;
-    if(miss>=PH_MISS)phEnd({...g,miss},phHiders(g).filter(p=>!phFound(g,p.pid)).map(p=>p.pid),'❌ 헛손질 '+PH_MISS+'번! 숨은 사람들 승리');else phSave({...g,miss,note:'❌ 진짜 소품이었어요! 헛손질 '+miss+'/'+PH_MISS});return true}
+  for(const d of phDecoys(g.id))if(phHit(d.k,d.x,d.y,wx,wy)){if(!near(d.x,d.y)){hnote('너무 멀어요. 가까이 가서 쳐요!');return true}swing();hnote('❌ 진짜 소품이었어요!');return true}
   return true};
 /* 그리기: 소품으로 변신한 사람 · 가짜 소품 */
+function phNear(g){let d=1e9;for(const[k,q]of peers){if(q.phr!==g.id||q.prop===''||q.prop==null||phFound(g,q.pid))continue;d=Math.min(d,Math.hypot(me.x-q.x,me.y-q.y))}return d}
+function phHint(g){const d=phNear(g);return d<140?'🔥 바로 근처에 있어요! 흔들리는 소품을 쳐요':d<300?'♨️ 따뜻해요… 가까워요':d<550?'🌤️ 미지근해요':'🧊 차가워요… 여긴 없어요'}
 window.__phDraw=(a,cam,isMe)=>{if(scene!=='ph')return false;const g=PHG;const key=isMe?pid:a.pid;
   if(g&&phFound(g,key)){cx.save();cx.globalAlpha=.45;return 'ghost'}
-  if(a.prop===''||a.prop==null)return false;phDrawProp(a.prop,a.x,a.y,cam,isMe?.85:null);
+  if(a.prop===''||a.prop==null)return false;{let wx=0;if(!isMe&&g&&g.st==='play'&&phSk(g)&&Math.hypot(me.x-a.x,me.y-a.y)<140){const t=performance.now()%1800;if(t<360)wx=Math.round(Math.sin(t/30)*3)}phDrawProp(a.prop,a.x+wx,a.y,cam,isMe?.85:null)}
   if(g&&!phSk(g)&&phIn(g)){const p=PH_P[+a.prop];if(p){const t=isMe?'나':(a.name||''),x=a.x-cam.x,y=a.y-cam.y-p[4]-6;cx.save();cx.font='bold 11px "Noto Sans KR",sans-serif';const w=cx.measureText(t).width+10;cx.fillStyle='rgba(11,58,115,.75)';cx.fillRect(x-w/2,y-14,w,16);cx.fillStyle='#fff';cx.textAlign='center';cx.textBaseline='middle';cx.fillText(t,x,y-6);cx.restore()}}
   return true};
 window.__phDecoyEntries=()=>{const g=PHG;if(scene!=='ph'||!g)return[];return phDecoys(g.id).map(d=>({a:d,npc:'phd'}))};
@@ -1170,8 +1171,8 @@ function phRender(){if(!PH)return;const el=PH.el,hud=PH.hud,g=PHG&&PH.rid===PHG.
   if(playing){el.hidden=true;hud.hidden=false;const left=Math.max(0,Math.ceil((g.tEnd-now)/1000)),mm=Math.floor(left/60)+':'+String(left%60).padStart(2,'0'),sk=phSk(g),fd=phFound(g,pid),H=phHiders(g);
     const skn=(g.ps.find(p=>p.pid===g.sk)||{}).name||'';let h='';
     if(g.st==='end'){const w=(g.win||[]).includes(pid);h='<b>'+(w?'🏆 이겼어요!':'😢 졌어요')+'</b><span>'+E(g.note||'')+'</span><button type="button" class="ph-back">🏢 돌아가기</button>'}
-    else{h='<b>'+(g.st==='hide'?'🙈 숨는 시간 ':'🔦 찾는 시간 ')+mm+'</b><span>술래 '+E(skn)+' · 찾음 '+(g.found||[]).length+'/'+H.length+' · 헛손질 '+(g.miss||0)+'/'+PH_MISS+'</span>'+
-      (sk?'<em>'+(g.st==='hide'?'눈 감고 기다려요…':'수상한 소품을 눌러요!')+'</em>':fd?'<em>👻 잡혔어요 · 관전 중</em>':(g.spot&&g.spot[0]===pid&&now-g.spot[1]<4000?'<em class="ph-warn">👀 술래가 눈치챘어요! 도망가요!</em>':'')+'<em>변신: '+E((PH_P[+me.prop]||[''])[0])+'</em><button type="button" class="ph-chg">🔄 다른 소품</button>')+
+    else{h='<b>'+(g.st==='hide'?'🙈 숨는 시간 ':'🔦 찾는 시간 ')+mm+'</b><span>술래 '+E(skn)+' · 찾음 '+(g.found||[]).length+'/'+H.length+'</span>'+
+      (sk?'<em>'+(g.st==='hide'?'눈 감고 기다려요…':phHint(g))+'</em>':fd?'<em>👻 잡혔어요 · 관전 중</em>':(g.spot&&g.spot[0]===pid&&now-g.spot[1]<4000?'<em class="ph-warn">👀 술래가 눈치챘어요! 도망가요!</em>':'')+'<em>변신: '+E((PH_P[+me.prop]||[''])[0])+'</em><button type="button" class="ph-chg">🔄 다른 소품</button>')+
       '<button type="button" class="ph-q">'+(PH.conf?'한 번 더 누르면 기권':'🏳️ 그만하기')+'</button>'}
     if(hud.dataset.k!==h){hud.innerHTML=h;hud.dataset.k=h}
     let dk=document.getElementById('phDark');if(sk&&g.st==='hide'){if(!dk){dk=document.createElement('div');dk.id='phDark';document.body.appendChild(dk)}dk.textContent='🙈 숨는 중… '+left+'초'}else if(dk)dk.remove();return}
@@ -1180,7 +1181,7 @@ function phRender(){if(!PH)return;const el=PH.el,hud=PH.hud,g=PHG&&PH.rid===PHG.
   const lob=el.querySelector('.rv-lobby'),pl=el.querySelector('.rv-pl'),setB=bt=>{const B=el.querySelector('.rv-bt');if(B.dataset.k!==bt){B.innerHTML=bt;B.dataset.k=bt}};lob.hidden=inRoom;pl.hidden=!inRoom;
   if(!inRoom){const R=phRooms().filter(r=>r.st!=='end');const h=R.length?'<ul>'+R.map(r=>{const host=(r.ps||[])[0],n=(r.ps||[]).length;return r.st==='wait'?'<li class="w"><span>🫥 <b>'+E(host?host.name:'')+'</b>님의 방 '+betTag(r)+'<small>'+n+'/'+PH_MAX+'명 · 기다리는 중</small></span>'+(phIn(r)?'<button type="button" data-own="'+r.id+'">들어가기</button>':'<button type="button" data-join="'+r.id+'">참가하기</button>')+'</li>':'<li class="p"><span>🔒 <b>'+E(host?host.name:'')+'</b>님 외 '+(n-1)+'명 <small>게임 중</small></span></li>'}).join('')+'</ul>':'<p class="rv-empty">지금 열린 방이 없어요</p>';
     if(lob.dataset.k!==h){lob.innerHTML=h;lob.dataset.k=h}el.querySelector('.rv-st').textContent='방 목록';
-    el.querySelector('.rv-note').textContent='술래 1명이 소품으로 변신한 사람을 찾아 가까이 가서 한 대 치면 잡혀요. 들키면 도망가도 돼요! 숨는 시간 30초 · 찾는 시간 5분 · 헛손질 '+PH_MISS+'번이면 술래 패배. '+PH_MIN+'~'+PH_MAX+'명 · 이기면 '+PH_PRIZE.toLocaleString()+'원';
+    el.querySelector('.rv-note').textContent='술래 1명이 소품으로 변신한 사람을 찾아 가까이 가서 한 대 치면 잡혀요. 들키면 도망가도 돼요! 숨는 시간 30초 · 찾는 시간 5분 · 술래가 가까이 가면 🔥 힌트가 나오고 소품이 살짝 흔들려요. '+PH_MIN+'~'+PH_MAX+'명 · 이기면 '+PH_PRIZE.toLocaleString()+'원';
     setB(betHTML()+'<button type="button" class="rv-new">✨ 새 게임!</button>');return}
   const ph='<div class="ph-ps">'+g.ps.map(p=>'<span>'+(p.pid===g.host?'👑 ':'')+E(p.name)+(p.pid===pid?' (나)':'')+'</span>').join('')+'</div>';if(pl.dataset.k!==ph){pl.innerHTML=ph;pl.dataset.k=ph}
   el.querySelector('.rv-st').textContent=g.st==='end'?'게임 끝':'기다리는 중 '+g.ps.length+'/'+PH_MAX+'명';el.querySelector('.rv-note').textContent=g.st==='end'?(g.note||''):(g.host===pid?PH_MIN+'명 이상 모이면 시작을 눌러요':'방장이 시작하기를 기다려요');
