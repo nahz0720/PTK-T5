@@ -1130,6 +1130,10 @@ function phTick(){const g=PHG;if(!g||!phIn(g))return;const now=pgNow(),boss=g.ho
     me.rv=0;frozenUntil=phSk(g)&&g.st==='hide'?performance.now()+864e5:0;pushPresence(false)}
   phBet(g);phPrize(g)}
 const PH_REACH=110;
+const phPx=(rows,c)=>{let r='';rows.forEach((row,y)=>[...row].forEach((ch,x)=>{if(ch!=='.')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+(ch==='w'?'#fff':ch==='k'?'#2b1f22':c)+'"/>'}));return '<svg viewBox="0 0 '+rows[0].length+' '+rows.length+'" width="16" height="16" shape-rendering="crispEdges" style="vertical-align:-3px">'+r+'</svg>'};
+const PH_IC_EYE=phPx(['........','..kkkk..','.kwwwwk.','kwwkkwwk','kwwkkwwk','.kwwwwk.','..kkkk..','........'],'#000');
+const PH_IC_LIGHT=phPx(['........','.....yy.','....yyyy','kkkkwyyy','kkkkwyyy','....yyyy','.....yy.','........'].map(r=>r.replace(/y/g,'o')),'#ffd23f');
+const PH_IC_ARR=phPx(['....w...','....ww..','wwwwwww.','wwwwwwww','wwwwwww.','....ww..','....w...','........'],'#fff');
 window.__phClick=(wx,wy)=>{if(scene!=='ph')return false;const g=PHG;if(!g||!phSk(g)||g.st!=='play')return true;
   const near=(x,y)=>Math.hypot(me.x-x,me.y-y)<=PH_REACH;const swing=()=>{me.pushT=Date.now();pushPresence(true)};
   for(const[k,q]of peers){if(q.phr!==g.id||q.prop===''||q.prop==null||phFound(g,q.pid))continue;if(phHit(q.prop,q.x,q.y,wx,wy)){const nm=q.name||'';
@@ -1140,7 +1144,7 @@ window.__phClick=(wx,wy)=>{if(scene!=='ph')return false;const g=PHG;if(!g||!phSk
   return true};
 /* 그리기: 소품으로 변신한 사람 · 가짜 소품 */
 function phNear(g){let d=1e9;for(const[k,q]of peers){if(q.phr!==g.id||q.prop===''||q.prop==null||phFound(g,q.pid))continue;d=Math.min(d,Math.hypot(me.x-q.x,me.y-q.y))}return d}
-function phHint(g){const d=phNear(g);return d<220?'👀 가까이 있어요!':'수상한 소품을 찾아요'}
+function phHint(g){const d=phNear(g);return d<220?PH_IC_EYE+' 가까이 있어요!':'수상한 소품을 찾아요'}
 window.__phDraw=(a,cam,isMe)=>{if(scene!=='ph')return false;const g=PHG;const key=isMe?pid:a.pid;
   if(g&&phFound(g,key)){cx.save();cx.globalAlpha=.45;return 'ghost'}
   if(a.prop===''||a.prop==null)return false;{let wx=0;if(false){const t=performance.now()%1800;if(t<360)wx=Math.round(Math.sin(t/30)*3)}phDrawProp(a.prop,a.x+wx,a.y,cam,isMe?.85:null)}
@@ -1193,8 +1197,8 @@ window.phOpen=phOpen;
   const st=document.createElement('style');st.textContent='#phSeek{position:fixed;z-index:44;pointer-events:none;transform:translate(-50%,-50%);padding:3px 8px;border-radius:10px;background:#d0243c;color:#fff;border:2px solid #fff;font:800 12px "Noto Sans KR",sans-serif;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.35)}#phSeek[hidden]{display:none}';document.head.appendChild(st);
   const loop=()=>{try{const g=PHG;let show=false;if(scene==='ph'&&g&&(g.st==='play'||g.st==='hide')&&!phSk(g)&&phIn(g)){let q=null;for(const[k,v]of peers)if(v.pid===g.sk){q=v;break}
       if(q){const rc=cv.getBoundingClientRect(),x=rc.left+(q.x-lastCam.x)*zoom,y=rc.top+(q.y-90-lastCam.y)*zoom,m=40,cx0=rc.left+rc.width/2,cy0=rc.top+rc.height/2;
-        if(x>rc.left+m&&x<rc.right-m&&y>rc.top+m&&y<rc.bottom-m){el.textContent='🔦 술래';el.style.left=x+'px';el.style.top=y+'px'}
-        else{const dx=x-cx0,dy=y-cy0,k=Math.min((rc.width/2-m)/Math.abs(dx||1e-6),(rc.height/2-m)/Math.abs(dy||1e-6));const ar=Math.abs(dx)>Math.abs(dy)?(dx>0?'➡️':'⬅️'):(dy>0?'⬇️':'⬆️');el.textContent=ar+' 술래 '+Math.round(Math.hypot(q.x-me.x,q.y-me.y)/10)+'m';el.style.left=(cx0+dx*k)+'px';el.style.top=(cy0+dy*k)+'px'}show=true}}
+        if(x>rc.left+m&&x<rc.right-m&&y>rc.top+m&&y<rc.bottom-m){el.innerHTML=PH_IC_LIGHT+' 술래';el.style.left=x+'px';el.style.top=y+'px'}
+        else{const dx=x-cx0,dy=y-cy0,k=Math.min((rc.width/2-m)/Math.abs(dx||1e-6),(rc.height/2-m)/Math.abs(dy||1e-6));const ang=Math.atan2(dy,dx)*180/Math.PI;el.innerHTML='<span style="display:inline-block;transform:rotate('+ang.toFixed(0)+'deg)">'+PH_IC_ARR+'</span> '+PH_IC_LIGHT+' 술래 '+Math.round(Math.hypot(q.x-me.x,q.y-me.y)/10)+'m';el.style.left=(cx0+dx*k)+'px';el.style.top=(cy0+dy*k)+'px'}show=true}}
     el.hidden=!show}catch(e){}requestAnimationFrame(loop)};requestAnimationFrame(loop)})();
 
 /* ===== 재택 벽걸이 TV: 방 주인이 사진을 올리면 16:9 화면에 맞춰 보여 줌 (houses/{uid}.tv) ===== */
