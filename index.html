@@ -353,6 +353,22 @@ html body #gbBtn:hover{background:#ffe9a8!important}
 #gbDlg .gb-act{display:flex;gap:6px;flex-wrap:wrap}#gbDlg .gb-act button{min-height:32px;padding:0 12px}#gbDlg .gb-del{margin-left:auto;background:#d0243c!important;border-color:#7a1020!important}
 #gbDlg .gb-cm{border-top:1px dashed #9fb6d0;padding-top:6px;display:grid;gap:4px;font-size:13px}#gbDlg .gb-cm p{margin:0}#gbDlg .gb-cm p button{min-height:0;height:auto;border:0;background:none!important;box-shadow:none;color:#999;padding:0 4px}
 #gbDlg .gb-cf{display:flex;gap:6px}#gbDlg .gb-cf input{flex:1;min-height:32px;border:2px solid #9fb6d0;border-radius:6px;padding:0 8px;font:inherit;font-size:13px}#gbDlg .gb-cf button{min-height:32px;padding:0 12px}
+</style><style>#pgRoom .bg-oth{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px auto 0;max-width:520px}
+#pgRoom .bg-mini{display:grid;gap:4px;justify-items:center;padding:6px 8px;background:#fff;border:2px solid #0b3a73;border-radius:8px}#pgRoom .bg-mini.on{box-shadow:0 0 0 3px #ffd23f}#pgRoom .bg-mini.out{opacity:.45}
+#pgRoom .bg-mini b{font-size:12px;color:#0b3a73}#pgRoom .bg-mini b small{color:#e0335f}#pgRoom .bg-mini i{display:grid;grid-template-columns:repeat(5,14px);gap:2px}
+#pgRoom .bg-mini s{display:block;width:14px;height:14px;border:1px solid #9fb6d0;border-radius:2px;background:#f2f7ff}#pgRoom .bg-mini s.h{background:#ff8fa8;border-color:#e0335f}#pgRoom .bg-mini s.l{background:#e0335f}
+</style><style>#pgRoom .rk-top{display:flex;justify-content:space-between;font-size:12px;color:#0b3a73;margin-bottom:6px}#pgRoom .rk-top b{font-size:14px}
+#pgRoom .rk-table{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;min-height:90px;max-height:250px;overflow:auto;padding:8px;background:#2f7a4a;border:3px solid #0b3a73;border-radius:10px;box-shadow:inset 0 3px 0 rgba(0,0,0,.2)}
+#pgRoom .rk-empty{margin:auto;color:#e6f5ea;font-size:13px}
+#pgRoom .rk-set{display:flex;gap:2px;padding:4px;border-radius:6px;background:rgba(255,255,255,.18);border:2px solid transparent}#pgRoom .rk-set.bad{border-color:#ff6b7d;background:rgba(255,80,100,.25)}#pgRoom .rk-set.drop{cursor:pointer;border-style:dashed;border-color:#ffd23f}
+html body #pgRoom .rk-t{width:30px;height:42px;min-height:0;padding:0;border:2px solid #6b5a3a!important;border-radius:5px!important;background:#fffdf3!important;box-shadow:0 2px 0 #b9a77e!important;font:900 18px/1 Galmuri11,monospace;text-shadow:none!important;cursor:pointer;transition:transform .1s}
+html body #pgRoom .rk-t.c0{color:#e0335f!important}html body #pgRoom .rk-t.c1{color:#1b74d2!important}html body #pgRoom .rk-t.c2{color:#e08a00!important}html body #pgRoom .rk-t.c3{color:#222!important}html body #pgRoom .rk-t.j{color:#9b3de0!important}
+html body #pgRoom .rk-t.sel{transform:translateY(-6px);background:#fff3b0!important;box-shadow:0 0 0 3px #ffd23f!important}html body #pgRoom .rk-t:disabled{cursor:default}
+html body #pgRoom .rk-new{min-height:46px;padding:0 12px;border:2px dashed #ffd23f!important;background:rgba(255,255,255,.15)!important;color:#fff!important;box-shadow:none!important;border-radius:6px!important}
+#pgRoom .rk-hand-h{display:flex;align-items:center;gap:6px;margin:10px 0 4px;font-size:13px;color:#0b3a73}#pgRoom .rk-hand-h b{margin-right:auto}html body #pgRoom .rk-sm{min-height:28px;padding:0 10px;font-size:12px}
+#pgRoom .rk-hand{display:flex;flex-wrap:wrap;gap:3px;padding:8px;background:#fff;border:2px solid #0b3a73;border-radius:8px;min-height:58px}
+#pgRoom .rk-act{display:flex;gap:6px;justify-content:center;margin-top:8px}html body #pgRoom .rk-act button{min-height:36px;padding:0 14px}
+#pgRoom .rk-msg{margin:6px 0 0;text-align:center;font-size:13px;font-weight:800;color:#d0243c}#pgRoom .rk-tip{margin:6px 0 0;text-align:center;font-size:12px;opacity:.75}
 </style></head>
 <body>
 
@@ -1051,8 +1067,8 @@ function akRender(){if(!AKG)return;const el=AKG.el,now=Date.now();let g=AKG.g;
    데이터: catch/pgr_* (방 하나 = 문서 하나). 방장이 '시작'을 누르면 게임이 시작되고, 게임 중인 방에는 들어갈 수 없어요
    빙고: 5×5 숫자판(사람마다 다르게 섞임) · 차례에 숫자 하나 부르기(15초) · 먼저 5줄 만들면 승리
    끝말잇기: 한 사람당 5초 · 시간 넘기면 탈락 · 마지막까지 남으면 승리 (두음법칙 허용, 같은 단어 다시 쓰기 금지) ===== */
-const PG_MAX=6,PG_PRIZE=10000,PG_LIVE=600000,BG_SEC=15,WD_SEC=5,BG_GOAL=5;
-const PG_NAME={bg:'🔢 빙고',wd:'🔤 끝말잇기'};
+const PG_MAX=6,PG_PRIZE=10000,PG_LIVE=600000,BG_SEC=15,WD_SEC=5,BG_GOAL=5,BG_N=50;
+const PG_NAME={bg:'🔢 빙고',wd:'🔤 끝말잇기',rk:'🀄 루미큐브'};
 let PG=null;
 const pgNow=()=>Date.now()+(typeof srvOff==='number'?srvOff:0);
 const pgIn=g=>!!g&&(g.ps||[]).some(p=>p.pid===pid);
@@ -1063,8 +1079,8 @@ function pgSave(g){if(!PG||readOnly||!db)return;g.t=pgNow();PG.g=g;db.collection
 function pgDel(id){if(!id||readOnly||!db)return;db.collection('catch').doc(id).delete().catch(()=>{})}
 /* 빙고판: 방 번호 + 사람 번호로 섞어서, 누구 화면에서도 같은 판이 나와요 */
 function bgBoard(id,p){let h=2166136261;for(const c of String(id)+'|'+String(p)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)>>>0}
-  const r=()=>(h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0)/4294967296,a=[];for(let i=1;i<=25;i++)a.push(i);
-  for(let i=24;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  const r=()=>(h=(Math.imul(h^(h>>>15),2246822507)+0x9e3779b9)>>>0)/4294967296,a=[];for(let i=1;i<=BG_N;i++)a.push(i);
+  for(let i=BG_N-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,25)}
 function bgLines(b,cal){const S=new Set(cal||[]),on=i=>S.has(b[i]);let n=0;
   for(let r=0;r<5;r++){let ok=1;for(let c=0;c<5;c++)if(!on(r*5+c))ok=0;n+=ok}
   for(let c=0;c<5;c++){let ok=1;for(let r=0;r<5;r++)if(!on(r*5+c))ok=0;n+=ok}
@@ -1072,7 +1088,7 @@ function bgLines(b,cal){const S=new Set(cal||[]),on=i=>S.has(b[i]);let n=0;
 function bgCall(g,n){if(!g||g.st!=='play'||(g.cal||[]).includes(n))return;const cal=(g.cal||[]).concat(n);
   const win=g.ps.filter(p=>!p.out&&bgLines(bgBoard(g.id,p.pid),cal)>=BG_GOAL).map(p=>p.pid);
   if(win.length){pgSave({...g,cal,st:'end',win,note:'🎉 '+g.ps.filter(p=>win.includes(p.pid)).map(p=>p.name).join(', ')+'님 빙고!'});return}
-  if(cal.length>=25){pgSave({...g,cal,st:'end',win:[],note:'숫자를 다 불렀어요. 무승부!'});return}
+  if(cal.length>=BG_N){pgSave({...g,cal,st:'end',win:[],note:'숫자를 다 불렀어요. 무승부!'});return}
   pgSave({...g,cal,ti:pgNext(g,g.ti),tEnd:pgNow()+BG_SEC*1000,note:g.ps[g.ti].name+'님이 '+n+'번을 불렀어요'})}
 /* 끝말잇기: 한글만 · 2~10글자 · 두음법칙(라→나, 리→이, 녀→여 …) */
 const WD_RL=new Set([2,6,7,12,17,20]);/* ㅑ ㅕ ㅖ ㅛ ㅠ ㅣ (중성 번호) */
@@ -1091,9 +1107,10 @@ function pgBusy(){return(PG&&PG.rooms||[]).find(g=>g&&g.k===PG.k&&g.st!=='end'&&
 function pgNew(){if(!PG)return;if(readOnly||!db){hnote('편집 권한이 있어야 해요');return}const b=pgBusy();if(b){PG.rid=b.id;pgRender();return}
   const bet=betPick();if(bet<0)return;const id='pgr_'+PG.k+'_'+Date.now()+'_'+String(pid).slice(-4);PG.rid=id;pgSave({id,k:PG.k,st:'wait',host:pid,bet,ps:[{pid,name:myName,look:cleanLook(look)}],note:''})}
 function pgJoin(id){if(!PG)return;if(readOnly||!db){hnote('편집 권한이 있어야 해요');return}if(pgBusy()){hnote('지금 하는 게임부터 끝내주세요');return}
-  const g0=pgRooms().find(g=>g.id===id);if(!g0||g0.st!=='wait'){hnote('이미 시작했거나 없어진 방이에요');pgRender();return}if((g0.ps||[]).length>=PG_MAX){hnote('방이 꽉 찼어요 ('+PG_MAX+'명)');return}if(!betOk(g0))return;
+  const g0=pgRooms().find(g=>g.id===id);if(!g0||g0.st!=='wait'){hnote('이미 시작했거나 없어진 방이에요');pgRender();return}if((g0.ps||[]).length>=(g0.k==='rk'?RK_MAX:PG_MAX)){hnote('방이 꽉 찼어요 ('+(g0.k==='rk'?RK_MAX:PG_MAX)+'명)');return}if(!betOk(g0))return;
   PG.rid=id;pgSave({...g0,ps:(g0.ps||[]).filter(p=>p.pid!==pid).concat({pid,name:myName,look:cleanLook(look)})})}
 function pgStart(){const g=PG&&PG.g;if(!g||g.st!=='wait'||g.host!==pid)return;if((g.ps||[]).length<2){hnote('2명 이상 모이면 시작할 수 있어요');return}
+  if(g.k==='rk'){pgSave(rkDeal(g));return}
   if(g.k==='bg')pgSave({...g,st:'play',cal:[],ti:0,tEnd:pgNow()+BG_SEC*1000,note:'빙고 시작! 먼저 '+BG_GOAL+'줄을 만들면 이겨요'});
   else pgSave({...g,st:'play',w:[],ti:0,tEnd:pgNow()+WD_SEC*1000,note:'끝말잇기 시작! 한 사람당 '+WD_SEC+'초'})}
 function pgLobby(note){if(!PG)return;PG.rid=null;PG.g=null;PG.watch=null;PG.conf=0;PG.err='';if(note)hnote(note);pgRender()}
@@ -1104,7 +1121,7 @@ function pgQuit(){const g=PG&&PG.g;if(!g){pgLobby();return}const i=pgMe(g);
   if(!PG.conf){PG.conf=1;pgRender();clearTimeout(PG.ct);PG.ct=setTimeout(()=>{if(PG){PG.conf=0;pgRender()}},3000);return}
   const live=pgLive(g).filter(k=>k!==i);const ps=g.ps.map((p,k)=>k===i?{...p,out:1}:p);
   if(live.length<=1)pgSave({...g,ps,st:'end',win:live.map(k=>ps[k].pid),note:myName+'님이 기권했어요'});
-  else pgSave({...g,ps,ti:g.ti===i?pgNext({...g,ps},i):g.ti,tEnd:g.ti===i?pgNow()+(g.k==='wd'?WD_SEC:BG_SEC)*1000:g.tEnd,note:myName+'님이 기권했어요'});
+  else pgSave({...g,ps,ti:g.ti===i?pgNext({...g,ps},i):g.ti,tEnd:g.ti===i?pgNow()+(g.k==='wd'?WD_SEC:g.k==='rk'?RK_SEC:BG_SEC)*1000:g.tEnd,note:myName+'님이 기권했어요'});
   pgLobby()}
 function pgBet(g){const v=+g.bet||0;if(!v||!pgIn(g))return;const id=g.id;
   if(g.st!=='wait'&&!store.get('bet.p.'+id)){store.set('bet.p.'+id,'1');ECO.money-=v;ecoSave();ecoDraw();hnote('💰 판돈 '+v.toLocaleString()+'원을 걸었어요! 이기면 '+(v*(g.ps||[]).length).toLocaleString()+'원')}
@@ -1114,8 +1131,9 @@ function pgPrize(g){if(!g||g.st!=='end'||!(g.win||[]).includes(pid))return;const
 /* 시간 넘김: 차례인 사람 화면이 먼저 처리, 그 사람이 없으면 다른 사람 화면이 2.5초 뒤 처리 */
 function pgTick(){const g=PG&&PG.g;if(!g||g.st!=='play'||!pgIn(g))return;const now=pgNow(),mine=g.ti===pgMe(g),late=now-g.tEnd;
   if(late<(mine?150:2500))return;if(PG.lastT===g.tEnd+':'+g.ti)return;PG.lastT=g.tEnd+':'+g.ti;
+  if(g.k==='rk'){if(mine)PG.rk=null;rkDraw(g,g.ti,1);return}
   if(g.k==='wd')wdOut(g,g.ti,'⏰ '+g.ps[g.ti].name+'님 시간 초과! 탈락');
-  else{const b=bgBoard(g.id,g.ps[g.ti].pid),left=b.filter(n=>!(g.cal||[]).includes(n));if(left.length)bgCall(g,left[Math.floor(Math.random()*left.length)])}}
+  else{const b=bgBoard(g.id,g.ps[g.ti].pid),left=b.filter(n=>!(g.cal||[]).includes(n)),all=[];for(let n=1;n<=BG_N;n++)if(!(g.cal||[]).includes(n))all.push(n);const L=left.length?left:all;if(L.length)bgCall(g,L[Math.floor(Math.random()*L.length)])}}
 /* 낱말 입력칸: 게임 단축키(이동·Enter=채팅)보다 먼저 받기. 한글 조합 중 Enter도 글자가 다 들어간 뒤에 내요 */
 let wdLastT=0;
 addEventListener('keydown',e=>{const t=e.target;if(!t||!t.classList||!t.classList.contains('wd-in'))return;e.stopImmediatePropagation();if(e.key!=='Enter')return;e.preventDefault();
@@ -1127,6 +1145,7 @@ function pgOpen(k){if(!inGame)return;if(PG||(typeof AKG!=='undefined'&&AKG)||(ty
   document.body.appendChild(el);PG={k,el,g:null,rid:null,rooms:[],conf:0,unsub:[],first:1,err:''};
   el.querySelector('.rv-x').onclick=pgClose;
   el.addEventListener('click',e=>{const wt=e.target.closest('[data-watch]');if(wt){PG.rid=wt.dataset.watch;PG.watch=PG.rid;PG.conf=0;PG.g=PG.rooms.find(x=>x.id===PG.rid)||null;pgRender();return}const j=e.target.closest('[data-join]');if(j){pgJoin(j.dataset.join);return}const o=e.target.closest('[data-own]');if(o){PG.rid=o.dataset.own;pgRender();return}
+    const rkb=e.target.closest('[data-rk]');if(rkb){rkClick(rkb);return}
     const n=e.target.closest('[data-n]');if(n){const g=PG.g;if(g&&g.k==='bg'&&g.st==='play'&&g.ti===pgMe(g))bgCall(g,+n.dataset.n);return}
     if(e.target.closest('.rv-new'))pgNew();else if(e.target.closest('.pg-go'))pgStart();else if(e.target.closest('.rv-q'))pgQuit()});
   el.addEventListener('submit',e=>{e.preventDefault();const i=el.querySelector('.wd-in');if(!i||performance.now()-wdLastT<200)return;wdLastT=performance.now();wdSay(i.value);if(PG&&!PG.err){const ni=PG.el.querySelector('.wd-in');if(ni)ni.value=''}});
@@ -1142,22 +1161,23 @@ function pgRender(){if(!PG)return;const el=PG.el,now=pgNow(),g=PG.g&&PG.rid===PG
   const inRoom=!!g&&(pgIn(g)||PG.watch===g.id),lob=el.querySelector('.rv-lobby'),area=el.querySelector('.pg-area'),pl=el.querySelector('.rv-pl');lob.hidden=inRoom;pl.hidden=!inRoom;area.hidden=!inRoom;
   const setB=bt=>{const B=el.querySelector('.rv-bt');if(B.dataset.k!==bt){B.innerHTML=bt;B.dataset.k=bt}};
   if(!inRoom){if(g&&!pgIn(g)){PG.rid=null;PG.g=null}const R=pgRooms().filter(r=>r.st!=='end');
-    const h=R.length?'<ul>'+R.map(r=>{const host=(r.ps||[])[0],n=(r.ps||[]).length;return r.st==='wait'?'<li class="w"><span>'+PG_NAME[r.k].slice(0,2)+' <b>'+E(host?host.name:'')+'</b>님의 방 '+betTag(r)+'<small>'+n+'/'+PG_MAX+'명 · 기다리는 중</small></span>'+(pgIn(r)?'<button type="button" data-own="'+r.id+'">들어가기</button>':'<button type="button" data-join="'+r.id+'">참가하기</button>')+'</li>':'<li class="p"><span>🎮 <b>'+E(host?host.name:'')+'</b>님 외 '+(n-1)+'명 <small>게임 중</small></span><button type="button" data-watch="'+r.id+'">👀 구경</button></li>'}).join('')+'</ul>':'<p class="rv-empty">지금 열린 방이 없어요</p>';
+    const h=R.length?'<ul>'+R.map(r=>{const host=(r.ps||[])[0],n=(r.ps||[]).length;return r.st==='wait'?'<li class="w"><span>'+PG_NAME[r.k].slice(0,2)+' <b>'+E(host?host.name:'')+'</b>님의 방 '+betTag(r)+'<small>'+n+'/'+(r.k==='rk'?RK_MAX:PG_MAX)+'명 · 기다리는 중</small></span>'+(pgIn(r)?'<button type="button" data-own="'+r.id+'">들어가기</button>':'<button type="button" data-join="'+r.id+'">참가하기</button>')+'</li>':'<li class="p"><span>🎮 <b>'+E(host?host.name:'')+'</b>님 외 '+(n-1)+'명 <small>게임 중</small></span><button type="button" data-watch="'+r.id+'">👀 구경</button></li>'}).join('')+'</ul>':'<p class="rv-empty">지금 열린 방이 없어요</p>';
     if(lob.dataset.k!==h){lob.innerHTML=h;lob.dataset.k=h}
-    el.querySelector('.rv-st').textContent='방 목록';el.querySelector('.rv-note').textContent=(PG.k==='bg'?'숫자를 번갈아 부르고 먼저 '+BG_GOAL+'줄 빙고를 만들면 이겨요.':'앞 낱말의 끝 글자로 시작하는 낱말을 '+WD_SEC+'초 안에! 시간 넘기면 탈락.')+' 2~'+PG_MAX+'명 · 이기면 '+PG_PRIZE.toLocaleString()+'원';
+    el.querySelector('.rv-st').textContent='방 목록';el.querySelector('.rv-note').textContent=PG.k==='rk'?'같은 숫자 다른 색, 또는 같은 색 연속 숫자로 묶어서 타일을 먼저 다 내면 이겨요. 2~'+RK_MAX+'명 · 이기면 '+PG_PRIZE.toLocaleString()+'원':(PG.k==='bg'?'1~'+BG_N+' 중 25개로 만든 판! 숫자를 번갈아 부르고 먼저 '+BG_GOAL+'줄 빙고를 만들면 이겨요.':'앞 낱말의 끝 글자로 시작하는 낱말을 '+WD_SEC+'초 안에! 시간 넘기면 탈락.')+' 2~'+PG_MAX+'명 · 이기면 '+PG_PRIZE.toLocaleString()+'원';
     setB(betHTML()+'<button type="button" class="rv-new">✨ 새 게임!</button>');return}
   pgPrize(g);pgBet(g);const me_=pgMe(g),my=g.st==='play'&&g.ti===me_,left=Math.max(0,Math.ceil((g.tEnd-now)/1000));
-  const ph=(g.ps||[]).map((p,i)=>'<span class="pg-p'+(g.st==='play'&&i===g.ti?' on':'')+(p.out?' out':'')+(p.pid===pid?' me':'')+'"><canvas class="pg-av" width="72" height="104" data-pi="'+i+'"></canvas><em>'+(g.st==='end'&&(g.win||[]).includes(p.pid)?'🏆 ':'')+E(p.name)+(g.k==='bg'&&g.st!=='wait'?' <small>'+bgLines(bgBoard(g.id,p.pid),g.cal)+'줄</small>':'')+(p.out?' <small>탈락</small>':'')+'</em></span>').join('');
+  const ph=(g.ps||[]).map((p,i)=>'<span class="pg-p'+(g.st==='play'&&i===g.ti?' on':'')+(p.out?' out':'')+(p.pid===pid?' me':'')+'"><canvas class="pg-av" width="72" height="104" data-pi="'+i+'"></canvas><em>'+(g.st==='end'&&(g.win||[]).includes(p.pid)?'🏆 ':'')+E(p.name)+(g.k==='bg'&&g.st!=='wait'?' <small>'+bgLines(bgBoard(g.id,p.pid),g.cal)+'줄</small>':'')+(g.k==='rk'&&g.st!=='wait'?' <small>'+(((g.hands||{})[p.pid])||[]).length+'장</small>':'')+(p.out?' <small>탈락</small>':'')+'</em></span>').join('');
   if(pl.dataset.k!==ph){pl.innerHTML=ph;pl.dataset.k=ph;pl.querySelectorAll('.pg-av').forEach(c=>{const p=g.ps[+c.dataset.pi];try{invThumb(c,cleanLook({...(p&&p.look||{}),ex:0}))}catch(e){}})}
-  el.querySelector('.rv-st').textContent=(pgIn(g)?'':'👀 구경 중 · '+(g.k==='bg'&&g.ps[g.ti]?cmEsc(g.ps[g.ti].name)+'님 판 · ':''))+(g.st==='wait'?'기다리는 중 '+(g.ps||[]).length+'/'+PG_MAX+'명':g.st==='end'?'게임 끝':my?'내 차례! '+left+'초':E(g.ps[g.ti]?g.ps[g.ti].name:'')+'님 차례 '+left+'초');
+  el.querySelector('.rv-st').textContent=(pgIn(g)?'':'👀 구경 중 · '+(g.k==='bg'&&g.ps[g.ti]?cmEsc(g.ps[g.ti].name)+'님 판 · ':''))+(g.st==='wait'?'기다리는 중 '+(g.ps||[]).length+'/'+(g.k==='rk'?RK_MAX:PG_MAX)+'명':g.st==='end'?'게임 끝':my?'내 차례! '+left+'초':E(g.ps[g.ti]?g.ps[g.ti].name:'')+'님 차례 '+left+'초');
   let ah='';
-  if(g.k==='bg'){const b=bgBoard(g.id,pgIn(g)?pid:((g.ps[g.ti]||g.ps[0]||{}).pid)),S=new Set(g.cal||[]),last=(g.cal||[]).slice(-1)[0];
-    ah='<div class="bg-grid'+(my?' my':'')+'">'+b.map(n=>'<button type="button" data-n="'+n+'"'+(S.has(n)?' class="hit'+(n===last?' last':'')+'"':'')+(S.has(n)||!my?' disabled':'')+'>'+n+'</button>').join('')+'</div><p class="bg-cal">부른 숫자: '+((g.cal||[]).join(' · ')||'-')+'</p>'}
+  if(g.k==='rk')ah=rkHTML(g);
+  else if(g.k==='bg'){const b=bgBoard(g.id,pgIn(g)?pid:((g.ps[g.ti]||g.ps[0]||{}).pid)),S=new Set(g.cal||[]),last=(g.cal||[]).slice(-1)[0];
+    ah='<div class="bg-grid'+(my?' my':'')+'">'+b.map(n=>'<button type="button" data-n="'+n+'"'+(S.has(n)?' class="hit'+(n===last?' last':'')+'"':'')+(S.has(n)||!my?' disabled':'')+'>'+n+'</button>').join('')+'</div>'+(()=>{const sh=pgIn(g)?pid:((g.ps[g.ti]||g.ps[0]||{}).pid),O=(g.ps||[]).filter(p=>p.pid!==sh);return O.length?'<div class="bg-oth">'+O.map(p=>{const ob=bgBoard(g.id,p.pid);return '<div class="bg-mini'+(g.st==='play'&&g.ps[g.ti]&&g.ps[g.ti].pid===p.pid?' on':'')+(p.out?' out':'')+'"><b>'+E(p.name)+' <small>'+bgLines(ob,g.cal)+'줄</small></b><i>'+ob.map(n=>'<s'+(S.has(n)?' class="h'+(n===last?' l':'')+'"':'')+'></s>').join('')+'</i></div>'}).join('')+'</div>':''})()+'<p class="bg-cal">부른 숫자: '+((g.cal||[]).join(' · ')||'-')+'</p>'}
   else{const L=(g.w||[]).slice(-8),last=(g.w||[]).slice(-1)[0];
     ah='<div class="wd-list">'+(L.length?L.map(x=>'<span>'+E(x.w)+'<small>'+E(x.n)+'</small></span>').join('<i>→</i>'):'<em>첫 낱말은 아무거나!</em>')+'</div>'+
       (g.st==='play'?'<div class="wd-bar"><i style="width:'+Math.max(0,Math.min(100,(g.tEnd-now)/(WD_SEC*10)))+'%"></i></div>':'')+
       (my?'<form class="wd-f"><input class="wd-in" maxlength="10" autocomplete="off" placeholder="'+(last?'「'+wdHeads(last.w.slice(-1)).join('/')+'」(으)로 시작':'아무 낱말')+'" aria-label="낱말 입력"><button type="submit">내기</button></form>':'')+(PG.err&&my?'<p class="wd-err">'+E(PG.err)+'</p>':'')}
-  const ak=g.k+'|'+g.st+'|'+(g.cal||[]).length+'|'+(g.w||[]).length+'|'+g.ti+'|'+my+'|'+PG.err;
+  const ak=g.k+'|'+g.st+'|'+(g.cal||[]).length+'|'+(g.w||[]).length+'|'+g.ti+'|'+my+'|'+PG.err+(g.k==='rk'?'|'+rkKey(g):'');
   if(area.dataset.k!==ak){const had=area.querySelector('.wd-in'),val=had?had.value:'',foc=had&&document.activeElement===had;area.innerHTML=ah;area.dataset.k=ak;const ni=area.querySelector('.wd-in');if(ni){ni.value=val;if(foc||my)ni.focus()}}
   {const bi=area.querySelector('.wd-bar i');if(bi)bi.style.width=Math.max(0,Math.min(100,(g.tEnd-now)/(WD_SEC*10)))+'%'}
   el.querySelector('.rv-note').textContent=g.st==='wait'?(g.host===pid?'2명 이상 모이면 시작을 눌러요':'방장이 시작하기를 기다려요'):(g.note||'');
@@ -1538,19 +1558,81 @@ function openGbuy(){if(!inGame)return;let d=document.getElementById('gbDlg');if(
     const k='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);db.collection('gbuy').doc(id).update({['cm/'+k]:{u:uid,n:myName,x,t:Date.now()}}).catch(()=>hnote('댓글이 안 올라갔어요. 다시 써 주세요'))});
   d.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Escape')close();else if(e.key==='Enter'&&!e.isComposing&&e.target.matches&&e.target.matches('.gb-cf input')){e.preventDefault();e.target.form.requestSubmit()}});setTimeout(()=>d.querySelector('.gb-x').focus(),0)}
 
+/* ===== 루미큐브 (2~4명, pgr_ 방 · k='rk')
+   타일 106장: 1~13 × 4색 × 2벌 + 조커 2장 · 처음 14장씩
+   내 차례: 타일을 눌러 고르고 → 묶음을 누르면 그 묶음에 넣기 / '새 묶음'을 누르면 새로 만들기
+   묶음: 같은 숫자 다른 색 3~4장, 또는 같은 색 연속 숫자 3장 이상 · 첫 등록은 내 타일로 30점 이상
+   낼 게 없으면 '한 장 가져오기' · 시간이 지나면 자동으로 한 장 가져와요 · 먼저 다 내면 승리 ===== */
+const RK_SEC=90,RK_MAX=4,RK_FIRST=30,RK_COL=['빨강','파랑','노랑','검정'];
+const rkT=id=>id>=104?{j:1}:{c:Math.floor(id%52/13),n:id%52%13+1};
+function rkSet(ids){const n=ids.length;if(n<3)return null;const J=ids.filter(i=>i>=104),N=ids.filter(i=>i<104).map(i=>({i,...rkT(i)}));let best=null;
+  if(n<=4&&N.every(t=>t.n===(N[0]||{}).n)&&new Set(N.map(t=>t.c)).size===N.length){const v=(N[0]?N[0].n:0)*n;best={ord:N.sort((a,b)=>a.c-b.c).map(t=>t.i).concat(J),val:v}}
+  if(n<=13&&N.every(t=>t.c===(N[0]||{}).c)&&new Set(N.map(t=>t.n)).size===N.length){const ns=N.map(t=>t.n),mn=N.length?Math.min(...ns):1,mx=N.length?Math.max(...ns):1,lo=Math.max(1,mx-n+1),hi=Math.min(mn,14-n);
+    if(hi>=lo){const st=hi,ord=[],J2=J.slice();let v=0;for(let k=0;k<n;k++){const val=st+k,t=N.find(x=>x.n===val);ord.push(t?t.i:J2.shift());v+=val}if(!best||v>best.val)best={ord,val:v}}}
+  return best}
+const rkVal=ids=>ids.reduce((s,i)=>s+(i>=104?30:rkT(i).n),0);
+function rkSortHand(h,byNum){return h.slice().sort((a,b)=>{const A=rkT(a),B=rkT(b);if(A.j||B.j)return(A.j?1:0)-(B.j?1:0);return byNum?(A.n-B.n||A.c-B.c):(A.c-B.c||A.n-B.n)})}
+function rkDeal(g){const a=[];for(let i=0;i<106;i++)a.push(i);for(let i=105;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}
+  const hands={};g.ps.forEach(p=>{hands[p.pid]=a.splice(0,14)});return{...g,st:'play',hands,pool:a,table:[],opened:{},pass:0,ti:0,tEnd:pgNow()+RK_SEC*1000,note:'루미큐브 시작! 첫 등록은 '+RK_FIRST+'점 이상이에요'}}
+function rkEnd(g,extra){const live=pgLive(g);let best=1e9,win=[];live.forEach(k=>{const v=rkVal((g.hands||{})[g.ps[k].pid]||[]);if(v<best){best=v;win=[g.ps[k].pid]}else if(v===best)win.push(g.ps[k].pid)});
+  return{...g,...extra,st:'end',win,note:'더미가 다 떨어졌어요. 남은 타일 점수가 가장 낮은 '+g.ps.filter(p=>win.includes(p.pid)).map(p=>p.name).join(', ')+'님 승리!'}}
+function rkDraw(g,i,auto){if(!g||g.st!=='play')return;const p=g.ps[i];if(!p)return;const hands={...g.hands},pool=(g.pool||[]).slice();
+  if(pool.length){hands[p.pid]=(hands[p.pid]||[]).concat(pool.shift());pgSave({...g,hands,pool,pass:0,ti:pgNext(g,i),tEnd:pgNow()+RK_SEC*1000,note:p.name+'님이 '+(auto?'시간이 지나 ':'')+'한 장 가져왔어요'});return}
+  const pass=(g.pass||0)+1;if(pass>=pgLive(g).length){pgSave(rkEnd(g,{pass}));return}
+  pgSave({...g,pass,ti:pgNext(g,i),tEnd:pgNow()+RK_SEC*1000,note:p.name+'님이 넘겼어요 (더미 없음)'})}
+/* 내 차례의 작업판 */
+function rkW(g){const key=g.id+'|'+g.tEnd+'|'+g.ti;if(!PG.rk||PG.rk.key!==key){const h=((g.hands||{})[pid]||[]).slice();PG.rk={key,table:(g.table||[]).map(s=>s.slice()),hand:h,start:new Set(h),sel:new Set(),msg:'',byNum:PG.rk?PG.rk.byNum:0}}return PG.rk}
+function rkMove(W,to){const S=[...W.sel];if(!S.length)return;W.table=W.table.map(s=>s.filter(i=>!W.sel.has(i)));W.hand=W.hand.filter(i=>!W.sel.has(i));
+  if(to==='hand'){W.hand=W.hand.concat(S.filter(i=>W.start.has(i)));W.table=W.table.concat(S.filter(i=>!W.start.has(i)).length?[S.filter(i=>!W.start.has(i))]:[])}
+  else if(to==='new')W.table.push(S);else{const k=+to;if(W.table[k])W.table[k]=W.table[k].concat(S);else W.table.push(S)}
+  W.table=W.table.filter(s=>s.length).map(s=>{const r=rkSet(s);return r?r.ord:s});W.sel.clear();W.msg=''}
+function rkDone(g){const W=rkW(g),me=pgMe(g);if(g.ti!==me)return;const played=[...W.start].filter(i=>!W.hand.includes(i));
+  if(!played.length){W.msg='타일을 1장 이상 내거나, 한 장 가져오기를 눌러요';pgRender();return}
+  const bad=W.table.findIndex(s=>!rkSet(s));if(bad>=0){W.msg=(bad+1)+'번째 묶음이 규칙에 안 맞아요';pgRender();return}
+  if(!(g.opened||{})[pid]){const old=(g.table||[]).map(s=>s.slice().sort((a,b)=>a-b).join(',')),now=W.table.map(s=>s.slice().sort((a,b)=>a-b).join(','));
+    if(old.some(k=>!now.includes(k))){W.msg='첫 등록 전에는 바닥 묶음을 바꿀 수 없어요';pgRender();return}
+    const fresh=W.table.filter(s=>!old.includes(s.slice().sort((a,b)=>a-b).join(','))),sum=fresh.reduce((t,s)=>t+rkSet(s).val,0);
+    if(sum<RK_FIRST){W.msg='첫 등록은 '+RK_FIRST+'점 이상이어야 해요 (지금 '+sum+'점)';pgRender();return}}
+  const hands={...g.hands,[pid]:W.hand.slice()},opened={...(g.opened||{}),[pid]:1},table=W.table.map(s=>rkSet(s).ord);
+  if(!W.hand.length){pgSave({...g,hands,opened,table,st:'end',win:[pid],note:'🎉 '+myName+'님이 타일을 다 냈어요! 루미큐브!'});return}
+  pgSave({...g,hands,opened,table,pass:0,ti:pgNext(g,me),tEnd:pgNow()+RK_SEC*1000,note:myName+'님이 '+played.length+'장을 냈어요'})}
+function rkClick(b){const g=PG&&PG.g;if(!g||g.k!=='rk'||g.st!=='play')return;const me=pgMe(g),my=g.ti===me;const a=b.dataset.rk;
+  if(a==='sort'){const W=rkW(g);W.byNum=W.byNum?0:1;pgRender();return}
+  if(!my)return;const W=rkW(g);
+  if(a==='t'){const id=+b.dataset.id,onTable=W.table.some(s=>s.includes(id));if(onTable&&!(g.opened||{})[pid]&&!W.start.has(id)){W.msg='첫 등록을 해야 바닥 타일을 옮길 수 있어요';pgRender();return}
+    W.sel.has(id)?W.sel.delete(id):W.sel.add(id);W.msg='';pgRender();return}
+  if(a==='set'){if(W.sel.size){rkMove(W,b.dataset.i);pgRender()}return}
+  if(a==='new'){if(W.sel.size){rkMove(W,'new');pgRender()}else{W.msg='먼저 타일을 골라요';pgRender()}return}
+  if(a==='back'){if(W.sel.size){rkMove(W,'hand');pgRender()}return}
+  if(a==='reset'){PG.rk=null;pgRender();return}
+  if(a==='done'){rkDone(g);return}
+  if(a==='draw'){PG.rk=null;rkDraw(g,me);return}}
+function rkTile(id,sel,tag){const t=rkT(id);return '<button type="button" class="rk-t'+(t.j?' j':' c'+t.c)+(sel?' sel':'')+'" data-rk="t" data-id="'+id+'" aria-label="'+(t.j?'조커':RK_COL[t.c]+' '+t.n)+'"'+(tag?' '+tag:'')+'>'+(t.j?'★':t.n)+'</button>'}
+function rkHTML(g){const me=pgMe(g),my=g.st==='play'&&g.ti===me,inn=me>=0;let W=null,table=g.table||[],hand=inn?((g.hands||{})[pid]||[]):[];
+  if(my){W=rkW(g);table=W.table;hand=W.hand}const sel=W?W.sel:new Set(),opened=!!(g.opened||{})[pid];
+  const tb=table.length?table.map((s,k)=>{const ok=!!rkSet(s);return '<div class="rk-set'+(ok?'':' bad')+(my&&sel.size?' drop':'')+'" data-rk="set" data-i="'+k+'">'+s.map(i=>rkTile(i,sel.has(i),my?'':'disabled')).join('')+'</div>'}).join(''):'<p class="rk-empty">아직 바닥에 낸 타일이 없어요</p>';
+  const byNum=PG.rk&&PG.rk.byNum;const hs=rkSortHand(hand,byNum);
+  let h='<div class="rk-top"><span>더미 <b>'+(g.pool||[]).length+'</b>장</span>'+(inn?'<span>'+(opened?'등록 완료':'첫 등록 전 · '+RK_FIRST+'점 이상')+'</span>':'')+'</div>';
+  h+='<div class="rk-table">'+tb+(my?'<button type="button" class="rk-new" data-rk="new">＋ 새 묶음</button>':'')+'</div>';
+  if(inn&&g.st!=='wait'){h+='<div class="rk-hand-h"><b>내 타일 '+hand.length+'장</b><button type="button" class="rk-sm" data-rk="sort">'+(byNum?'색깔순':'숫자순')+'</button>'+(my&&[...sel].some(i=>W.start.has(i)&&!W.hand.includes(i))?'<button type="button" class="rk-sm" data-rk="back">내 판으로</button>':'')+'</div>';
+    h+='<div class="rk-hand">'+hs.map(i=>rkTile(i,sel.has(i),my?'':'disabled')).join('')+'</div>';
+    if(my)h+='<div class="rk-act"><button type="button" data-rk="reset">되돌리기</button><button type="button" data-rk="draw">'+((g.pool||[]).length?'한 장 가져오기':'넘기기')+'</button><button type="button" class="rk-ok" data-rk="done">완료</button></div>'+(W.msg?'<p class="rk-msg">'+cmEsc(W.msg)+'</p>':'<p class="rk-tip">타일을 눌러 고른 뒤, 묶음이나 ＋ 새 묶음을 누르세요</p>')}
+  return h}
+function rkKey(g){const W=PG.rk;return(g.t||0)+'|'+(W?W.key+JSON.stringify(W.table)+W.hand.join(',')+[...W.sel].join(',')+W.msg+W.byNum:'')}
+
 /* ===== 소매치기 ===== */
-function gameCounts(el){if(!db)return;const now=Date.now(),fresh=t=>typeof t==='number'&&now-t<600000;const C={cm:0,rv:0,ak:0,bg:0,ph:0,dl:0};
+function gameCounts(el){if(!db)return;const now=Date.now(),fresh=t=>typeof t==='number'&&now-t<600000;const C={cm:0,rv:0,ak:0,bg:0,rk:0,ph:0,dl:0};
   for(const p of lastPlayers||[]){const s=p&&(p.state||p.presence||p.data||p)||{};if(s.cm&&!s.gone&&typeof s.t==='number'&&now-s.t<45000)C.cm++}
   db.collection('catch').get().then(snap=>{snap.docs.forEach(d=>{const id=d.id,v=d.data()||{};if(v.st==='end'||!fresh(v.t))return;
       if(id.startsWith('rvr_'))C.rv+=(v.pB?1:0)+(v.pW&&!v.ai?1:0);else if(id.startsWith('akr_'))C.ak+=(v.pB?1:0)+(v.pW&&!v.ai?1:0);
-      else if(id.startsWith('pgr_')&&v.k==='bg')C.bg+=(v.ps||[]).length;else if(id.startsWith('phr_'))C.ph+=(v.ps||[]).length;else if(id.startsWith('dl_'))C.dl+=(v.ps||[]).length});
+      else if(id.startsWith('pgr_')&&v.k==='bg')C.bg+=(v.ps||[]).length;else if(id.startsWith('pgr_')&&v.k==='rk')C.rk+=(v.ps||[]).length;else if(id.startsWith('phr_'))C.ph+=(v.ps||[]).length;else if(id.startsWith('dl_'))C.dl+=(v.ps||[]).length});
     for(const k in C){const b=el.querySelector('[data-g="'+k+'"]');if(!b)continue;let t=b.querySelector('.gp-n');if(!t){t=document.createElement('em');t.className='gp-n';b.appendChild(t)}t.textContent=C[k]?'🟢 '+C[k]+'명 하는 중':'아무도 안 해요';t.classList.toggle('on',!!C[k])}}).catch(()=>{})}
 function gamePick(e){if(!inGame)return;const old=document.getElementById('gamePick');if(old){old.remove();return}
   const b=$('goCatch').getBoundingClientRect(),el=document.createElement('div');el.id='gamePick';el.setAttribute('role','menu');el.setAttribute('aria-label','게임 고르기');
   el.style.left=Math.round(b.left)+'px';el.style.top=Math.round(b.bottom+8)+'px';
-  el.innerHTML='<b>🎮 어떤 게임 할까요?</b><button type="button" role="menuitem" data-g="cm">🎨 캐치마인드 <small>3명 이상 · 1등 10,000원</small></button><button type="button" role="menuitem" data-g="rv">⚫ 리버시(오셀로) <small>2명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="ak">🫘 알까기 <small>2명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="bg">🔢 빙고 <small>2~6명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="ph">🫥 숨바꼭질 <small>3~8명 · 사물로 변신</small></button><button type="button" role="menuitem" data-g="dl">⚔️ 대결 <small>1:1 · 2:2 팀전 · 옥상</small></button>';
+  el.innerHTML='<b>🎮 어떤 게임 할까요?</b><button type="button" role="menuitem" data-g="cm">🎨 캐치마인드 <small>3명 이상 · 1등 10,000원</small></button><button type="button" role="menuitem" data-g="rv">⚫ 리버시(오셀로) <small>2명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="ak">🫘 알까기 <small>2명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="bg">🔢 빙고 <small>2~6명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="rk">🀄 루미큐브 <small>2~4명 · 이기면 10,000원</small></button><button type="button" role="menuitem" data-g="ph">🫥 숨바꼭질 <small>3~8명 · 사물로 변신</small></button><button type="button" role="menuitem" data-g="dl">⚔️ 대결 <small>1:1 · 2:2 팀전 · 옥상</small></button>';
   document.body.appendChild(el);try{gameCounts(el)}catch(er){}const off=ev=>{if(!el.contains(ev.target)&&ev.target.id!=='goCatch'){el.remove();document.removeEventListener('pointerdown',off,true)}};setTimeout(()=>document.addEventListener('pointerdown',off,true));
-  el.addEventListener('click',ev=>{const k=ev.target.closest('[data-g]');if(!k)return;el.remove();document.removeEventListener('pointerdown',off,true);if(k.dataset.g==='cm')cmOpen();else if(k.dataset.g==='ak')akOpen();else if(k.dataset.g==='ph')phOpen();else if(k.dataset.g==='dl')dlPanel(true);else if(k.dataset.g==='bg'||k.dataset.g==='wd')pgOpen(k.dataset.g);else rvOpen()});
+  el.addEventListener('click',ev=>{const k=ev.target.closest('[data-g]');if(!k)return;el.remove();document.removeEventListener('pointerdown',off,true);if(k.dataset.g==='cm')cmOpen();else if(k.dataset.g==='ak')akOpen();else if(k.dataset.g==='ph')phOpen();else if(k.dataset.g==='dl')dlPanel(true);else if(k.dataset.g==='bg'||k.dataset.g==='wd'||k.dataset.g==='rk')pgOpen(k.dataset.g);else rvOpen()});
   el.querySelector('button').focus()}
 let pickCd=0,ROBBED=null,STEAL=null;
 const WANT_N=7,WANT_MS=3600e3,wantKey=()=>'cc.want.'+myName;
@@ -2909,11 +2991,13 @@ const cmHere=x=>cmPresent().some(p=>p.pid===x);
 const CM_PROV=['우물 안 개구리','소 귀에 경 읽기','그림의 떡','하늘의 별 따기','누워서 떡 먹기','고래 싸움에 새우 등 터진다','등잔 밑이 어둡다','낮말은 새가 듣고 밤말은 쥐가 듣는다','금강산도 식후경','티끌 모아 태산','발 없는 말이 천 리 간다','원숭이도 나무에서 떨어진다','호랑이도 제 말 하면 온다','가는 말이 고와야 오는 말이 곱다','개구리 올챙이 적 생각 못 한다','고양이 목에 방울 달기','꿩 먹고 알 먹기','닭 쫓던 개 지붕 쳐다본다','돌다리도 두들겨 보고 건너라','떡 줄 사람은 생각도 않는데 김칫국부터 마신다','바늘 도둑이 소도둑 된다','빈 수레가 요란하다','세 살 버릇 여든까지 간다','소 잃고 외양간 고친다','열 번 찍어 안 넘어가는 나무 없다','작은 고추가 맵다','지렁이도 밟으면 꿈틀한다','콩 심은 데 콩 나고 팥 심은 데 팥 난다','하룻강아지 범 무서운 줄 모른다','개천에서 용 난다','김칫국부터 마신다','도토리 키 재기','말 한마디로 천 냥 빚을 갚는다','배보다 배꼽이 더 크다','벼는 익을수록 고개를 숙인다','싼 게 비지떡','언 발에 오줌 누기','뛰는 놈 위에 나는 놈 있다'];
 const CM_IDIOM=['일석이조','동문서답','오비이락','어부지리','사면초가','토사구팽','화룡점정','괄목상대','과유불급','새옹지마','조삼모사','청출어람','형설지공','각주구검','수주대토','마이동풍','적반하장','이심전심','유비무환','온고지신','자업자득','다다익선','일취월장','죽마고우','안하무인','우왕좌왕','갑론을박','동고동락','이구동성','일거양득','전화위복','고진감래','대기만성','사필귀정','오리무중','막상막하','설상가상','금상첨화','십중팔구','작심삼일','아전인수','어불성설','결자해지','표리부동','타산지석','풍전등화','감언이설'];
 const CM_SING=['아이유','방탄소년단','블랙핑크','뉴진스','아이브','르세라핌','에스파','트와이스','세븐틴','빅뱅','소녀시대','동방신기','싸이','임영웅','이찬원','장윤정','송가인','박효신','성시경','김범수','윤하','태연','잔나비','악동뮤지션','볼빨간사춘기','지코','비비','화사','마마무','레드벨벳','엑소','샤이니','스트레이 키즈','데이식스','크러쉬','헤이즈','이효리','보아','비','엄정화','조용필','나훈아','신승훈','김건모','이승기','아이들','있지','제니','로제','지수','리사','정국','지민','뷔','지드래곤','태양','백현','카리나','장원영','안유진','테일러 스위프트','브루노 마스','에드 시런','비욘세','마이클 잭슨','저스틴 비버','아리아나 그란데','콜드플레이','퀸','비틀즈'];
-const cmCat=w=>CM_SING.includes(w)?3:CM_IDIOM.includes(w)?2:CM_PROV.includes(w)?1:0;for(const w of CM_PROV.concat(CM_IDIOM,CM_SING))if(!CM_WORDS.includes(w))CM_WORDS.push(w);
-let cmLv=(()=>{const v=Number(store.get('cm.lv'));return v>=1&&v<=4?v:1})();
+const CM_ACTOR=['송강호','이병헌','공유','현빈','손예진','전지현','김수현','박보검','송중기','송혜교','마동석','이정재','정우성','하정우','황정민','김혜수','전도연','수지','김고은','박서준','이종석','차은우','변우석','김태리','고윤정','한소희','박은빈','안효섭','김지원','이민호','조인성','손석구','정해인','박보영','신민아','김우빈','윤여정','최민식','류승룡','조정석','유해진','톰 크루즈','레오나르도 디카프리오','키아누 리브스','성룡'];
+const CM_SWEET=['두바이쫀득쿠키','버터떡','과일찹쌀떡','머랭롤','양즈깐루','우베','호박인절미','두바이초콜릿','탕후루','약과','소금빵','크루키','요거트아이스크림','초코츄러스','피스타치오 케이크','크로플','마카롱','붕어빵','젤라또','휘낭시에','까눌레','바스크 치즈케이크','에그타르트','빙수','도넛','티라미수','쫀득쿠키','버터바','말차라떼','생크림 케이크'];
+const cmCat=w=>CM_SWEET.includes(w)?5:CM_ACTOR.includes(w)?4:CM_SING.includes(w)?3:CM_IDIOM.includes(w)?2:CM_PROV.includes(w)?1:0;for(const w of CM_PROV.concat(CM_IDIOM,CM_SING,CM_ACTOR,CM_SWEET))if(!CM_WORDS.includes(w))CM_WORDS.push(w);
+let cmLv=(()=>{const v=Number(store.get('cm.lv'));return v>=1&&v<=3?v:1})();
 const CM_LVN=['','쉬움','중간','어려움','가수'],CM_PRIZE=10000;
-function cmPick(used,lv){lv=lv||1;const cats=lv===4?[3]:[0,1,2].slice(0,lv),c=cats[Math.floor(Math.random()*cats.length)];
-  let pool=CM_WORDS.map((w,i)=>i).filter(i=>cmCat(CM_WORDS[i])===c);if(!pool.length)pool=CM_WORDS.map((w,i)=>i);const free=pool.filter(i=>!(used||[]).includes(i));const L=free.length?free:pool;return L[Math.floor(Math.random()*L.length)]}
+function cmPick(used,lv){lv=Math.min(3,lv||1);const SP=[CM_SING,CM_ACTOR,CM_SWEET],sl=Math.random()<.4?SP[Math.floor(Math.random()*3)]:null,sing=!!sl,cats=[0,1,2].slice(0,lv),c=cats[Math.floor(Math.random()*cats.length)];
+  let pool=CM_WORDS.map((w,i)=>i).filter(i=>sing?(sl.indexOf(CM_WORDS[i])>=0&&sl.indexOf(CM_WORDS[i])%3===lv-1):cmCat(CM_WORDS[i])===c);if(!pool.length)pool=CM_WORDS.map((w,i)=>i);const free=pool.filter(i=>!(used||[]).includes(i));const L=free.length?free:pool;return L[Math.floor(Math.random()*L.length)]}
 function cmSave(g){if(!db||readOnly||!CM||!CM.rid)return;const o=CM.g||{};g.rid=CM.rid;g.rn=g.rn||o.rn||myName;g.ct=g.ct||o.ct||Date.now();g.t=Date.now();CM.g=g;db.collection('catch').doc(CM.rid).set(g).catch(()=>{});cmRender()}
 function cmStart(){const ps=cmPresent();if(ps.length<CM_MIN){hnote('3명 이상 모여야 시작할 수 있어요');return}if(readOnly||!db){hnote('편집 권한이 있어야 해요');return}
   const i=cmPick([],cmLv),dr=ps[Math.floor(Math.random()*ps.length)];
@@ -3016,7 +3100,7 @@ function cmRender(){if(!CM)return;{const lb=CM.el.querySelector('.cm-lobby'),mn=
     const can=here.length>=CM_MIN;
     if(g&&g.st==='end'&&g.id&&now-(g.t||0)<600000){const R=(g.sc||[]).slice().sort((a,b)=>b.s-a.s);m='<div class="cm-end"><h3>'+(g.stop?'✋ '+cmEsc(g.stop)+'님이 게임을 그만했어요':'🏆 게임 끝!')+'</h3>'+(g.stop?'<p>그때까지 점수예요 · 상금은 없어요</p>':'')+'<ol>'+R.map((p,i)=>'<li>'+(['🥇','🥈','🥉'][i]||'')+' '+cmEsc(p.name)+' <b>'+p.s+'점</b></li>').join('')+'</ol></div>'}
     else m='<div class="cm-wait"><h3>🎨 캐치마인드</h3><p>한 명이 그림을 그리고, 나머지가 맞혀요.<br>문제당 30초 · 맞힌 사람이 다음 출제자 · 총 10판</p></div>';
-    m+='<div class="cm-lv" role="group" aria-label="난이도"><span>난이도</span>'+[1,2,3,4].map(v=>'<button type="button" data-lv="'+v+'" aria-pressed="'+(cmLv===v)+'">'+CM_LVN[v]+'</button>').join('')+'<small>'+['','단어','단어 · 속담','단어 · 속담 · 사자성어','가수 이름 (그림 힌트로 맞히기)'][cmLv]+'</small></div><p class="cm-prize">참가 무료 · 🏆 1등 상금 '+CM_PRIZE.toLocaleString()+'원 (동점이면 나눠요)</p>';m+='<button type="button" class="cm-start"'+(can?'':' disabled')+'>'+(can?'▶ 게임 시작':'3명 이상 모이면 시작할 수 있어요 (지금 '+here.length+'명)')+'</button>';show=true}
+    m+='<div class="cm-lv" role="group" aria-label="난이도"><span>난이도</span>'+[1,2,3].map(v=>'<button type="button" data-lv="'+v+'" aria-pressed="'+(cmLv===v)+'">'+CM_LVN[v]+'</button>').join('')+'<small>'+['','단어 · 가수 · 배우 · 디저트','단어 · 속담 · 가수 · 배우 · 디저트','단어 · 속담 · 사자성어 · 가수 · 배우 · 디저트'][cmLv]+'</small></div><p class="cm-prize">참가 무료 · 🏆 1등 상금 '+CM_PRIZE.toLocaleString()+'원 (동점이면 나눠요)</p>';m+='<button type="button" class="cm-start"'+(can?'':' disabled')+'>'+(can?'▶ 게임 시작':'3명 이상 모이면 시작할 수 있어요 (지금 '+here.length+'명)')+'</button>';show=true}
   else{rd.textContent=g.r+' / '+CM_ROUNDS+'판 · '+(CM_LVN[g.lv||1]||'');tm.hidden=false;const w=cmDec(g.w),me1=g.dr===pid;
     if(g.st==='play'){const left=Math.max(0,CM_SEC-(now-g.t0)/1000);tm.querySelector('i').style.width=(left/CM_SEC*100)+'%';tm.querySelector('span').textContent=Math.ceil(left)+'초';tm.classList.toggle('low',left<=10);
       wd=me1?'✏️ 내가 그릴 차례! 제시어: <b>'+cmEsc(w)+'</b>':'<b>'+cmEsc(g.drn)+'</b>님이 그리는 중 · '+[...w].map(()=>'□').join('')+' ('+[...w].length+'글자)'}
@@ -4817,7 +4901,7 @@ html body #pgRoom .bg-grid button.hit{background:#ff8fa8;color:#fff}html body #p
 #pgRoom .wd-bar{height:10px;margin:10px auto;max-width:360px;border:2px solid #0b3a73;border-radius:6px;overflow:hidden;background:#fff}#pgRoom .wd-bar i{display:block;height:100%;background:linear-gradient(90deg,#e0335f,#ffd23f)}
 #pgRoom .wd-f{display:flex;gap:6px;max-width:360px;margin:0 auto}#pgRoom .wd-in{flex:1;min-height:40px;font:inherit;font-size:18px;padding:0 10px;border:3px solid #0b3a73;border-radius:8px}
 #pgRoom .wd-err{color:#d81f3c;text-align:center;font-size:13px;margin:6px 0 0}
-html body #pgRoom .rv-bt .rv-q.cf{background:linear-gradient(180deg,#ff8a8a,#d81f3c)!important}</style><script>(()=>{const BUILD='1797527902';let shown=false;
+html body #pgRoom .rv-bt .rv-q.cf{background:linear-gradient(180deg,#ff8a8a,#d81f3c)!important}</style><script>(()=>{const BUILD='1798421021';let shown=false;
 async function chk(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(!j||!j.v||j.v===BUILD||shown)return;
   const busy=()=>!!(document.getElementById('cmRoom')||document.getElementById('rvRoom')||document.getElementById('akRoom')||document.getElementById('pgRoom')||document.getElementById('shopDlg')||document.getElementById('closet'));
   const hudOn=id=>{const e=document.getElementById(id);return !!e&&!e.hidden};if(busy()||hudOn('dlHud')||hudOn('phHud'))return;shown=true;
