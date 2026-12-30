@@ -405,6 +405,10 @@ html body #pgRoom .rk-pool{height:64px;gap:0;background:linear-gradient(#fff7d6,
 @media (max-width:720px){#pgRoom .rk-board{grid-template-columns:1fr;grid-template-rows:auto 1fr auto}#pgRoom .rk-side{flex-direction:row;justify-content:center;gap:8px}#pgRoom .rk-av{width:44px;height:44px}#pgRoom .rk-av canvas{width:40px;height:58px}
 #pgRoom .rk-ctl{flex-direction:row}html body #pgRoom .rk-c{width:56px;height:44px;font-size:16px}html body #pgRoom .rk-ok{height:44px}html body #pgRoom .rk-pool{height:44px}html body #pgRoom .rk-undo{width:44px;height:44px}
 html body #pgRoom .rk-t{width:26px;height:36px;font-size:15px}html body #pgRoom .rk-hand .rk-t{width:30px;height:40px;font-size:17px}html body #pgRoom .rk-new{width:26px;height:36px}#pgRoom .rk-hand{min-height:84px}}
+</style><style>html body #pgRoom .rk-t:not(:disabled){touch-action:none;cursor:grab}html body #pgRoom .rk-t.rk-lift{opacity:.3}
+html body #pgRoom .rk-set.rk-hov{border:2px solid #ffd23f!important;background:rgba(255,210,63,.2)!important}#pgRoom .rk-table.rk-hov{outline:2px dashed rgba(255,255,255,.5);outline-offset:-4px;border-radius:8px}#pgRoom .rk-rack.rk-hov{box-shadow:0 0 0 3px #ffd23f,0 6px 10px rgba(0,0,0,.35)}
+.rk-ghost{position:fixed;z-index:9999;pointer-events:none;display:flex;gap:2px;transform:translate(-50%,-60%) rotate(-3deg);filter:drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+.rk-ghost .rk-t{width:38px;height:50px;padding:0;display:grid;place-items:center;border:0;border-radius:4px;background:linear-gradient(#fff,#ececec);box-shadow:0 3px 0 #b7bac2;font:900 21px/1 Arial,sans-serif}.rk-ghost .c0{color:#d8262c}.rk-ghost .c1{color:#1f5fd6}.rk-ghost .c2{color:#f08a1c}.rk-ghost .c3{color:#1a1a1a}.rk-ghost svg{width:26px;height:26px}
 </style></head>
 <body>
 
@@ -1178,7 +1182,7 @@ addEventListener('keydown',e=>{const t=e.target;if(!t||!t.classList||!t.classLis
 function pgOpen(k){if(!inGame)return;if(PG||(typeof AKG!=='undefined'&&AKG)||(typeof RV!=='undefined'&&RV))return;if(!db){hnote('서버에 연결된 뒤에 들어올 수 있어요');return}
   const el=document.createElement('div');el.id='pgRoom';el.setAttribute('role','dialog');el.setAttribute('aria-label',PG_NAME[k].slice(3));
   el.innerHTML='<div class="rv-box"><header><b>'+PG_NAME[k]+'</b><span class="rv-st"></span><button type="button" class="rv-x">나가기</button></header><div class="rv-lobby"></div><div class="rv-pl"></div><div class="pg-area"></div><p class="rv-note" aria-live="polite"></p><div class="rv-bt"></div></div>';
-  document.body.appendChild(el);PG={k,el,g:null,rid:null,rooms:[],conf:0,unsub:[],first:1,err:''};
+  document.body.appendChild(el);PG={k,el,g:null,rid:null,rooms:[],conf:0,unsub:[],first:1,err:''};if(k==='rk')rkBindDrag(el);
   el.querySelector('.rv-x').onclick=pgClose;
   el.addEventListener('click',e=>{const wt=e.target.closest('[data-watch]');if(wt){PG.rid=wt.dataset.watch;PG.watch=PG.rid;PG.conf=0;PG.g=PG.rooms.find(x=>x.id===PG.rid)||null;pgRender();return}const j=e.target.closest('[data-join]');if(j){pgJoin(j.dataset.join);return}const o=e.target.closest('[data-own]');if(o){PG.rid=o.dataset.own;pgRender();return}
     const rkb=e.target.closest('[data-rk]');if(rkb){rkClick(rkb);return}
@@ -1601,7 +1605,7 @@ function openGbuy(){if(!inGame)return;let d=document.getElementById('gbDlg');if(
    내 차례: 타일을 눌러 고르고 → 묶음을 누르면 그 묶음에 넣기 / '새 묶음'을 누르면 새로 만들기
    묶음: 같은 숫자 다른 색 3~4장, 또는 같은 색 연속 숫자 3장 이상 · 첫 등록은 내 타일로 30점 이상
    낼 게 없으면 '한 장 가져오기' · 시간이 지나면 자동으로 한 장 가져와요 · 먼저 다 내면 승리 ===== */
-const RK_SEC=90,RK_MAX=4,RK_FIRST=30,RK_COL=['빨강','파랑','노랑','검정'];
+const RK_SEC=30,RK_MAX=4,RK_FIRST=30,RK_COL=['빨강','파랑','노랑','검정'];
 const rkT=id=>id>=104?{j:1}:{c:Math.floor(id%52/13),n:id%52%13+1};
 function rkSet(ids){const n=ids.length;if(n<3)return null;const J=ids.filter(i=>i>=104),N=ids.filter(i=>i<104).map(i=>({i,...rkT(i)}));let best=null;
   if(n<=4&&N.every(t=>t.n===(N[0]||{}).n)&&new Set(N.map(t=>t.c)).size===N.length){const v=(N[0]?N[0].n:0)*n;best={ord:N.sort((a,b)=>a.c-b.c).map(t=>t.i).concat(J),val:v}}
@@ -1634,7 +1638,7 @@ function rkDone(g){const W=rkW(g),me=pgMe(g);if(g.ti!==me)return;const played=[.
   const hands={...g.hands,[pid]:W.hand.slice()},opened={...(g.opened||{}),[pid]:1},table=W.table.map(s=>rkSet(s).ord);
   if(!W.hand.length){pgSave({...g,hands,opened,table,st:'end',win:[pid],note:'🎉 '+myName+'님이 타일을 다 냈어요! 루미큐브!'});return}
   pgSave({...g,hands,opened,table,pass:0,ti:pgNext(g,me),tEnd:pgNow()+RK_SEC*1000,note:myName+'님이 '+played.length+'장을 냈어요'})}
-function rkClick(b){const g=PG&&PG.g;if(!g||g.k!=='rk'||g.st!=='play')return;const me=pgMe(g),my=g.ti===me;const a=b.dataset.rk;
+function rkClick(b){if(/^(t|set|new)$/.test(b.dataset.rk)&&Date.now()-((PG&&PG.rkNoClick)||0)<350)return;const g=PG&&PG.g;if(!g||g.k!=='rk'||g.st!=='play')return;const me=pgMe(g),my=g.ti===me;const a=b.dataset.rk;
   if(a==='sortc'||a==='sortn'){const W=rkW(g);W.byNum=a==='sortn'?1:0;pgRender();return}
   if(!my)return;const W=rkW(g);
   if(a==='t'){const id=+b.dataset.id,onTable=W.table.some(s=>s.includes(id));if(onTable&&!(g.opened||{})[pid]&&!W.start.has(id)){W.msg='첫 등록을 해야 바닥 타일을 옮길 수 있어요';pgRender();return}
@@ -1658,9 +1662,29 @@ function rkHTML(g){const me=pgMe(g),my=g.st==='play'&&g.ti===me,inn=me>=0;let W=
     +'<button type="button" class="rk-c rk-s'+(byNum?'':' on')+'" data-rk="sortc" aria-label="색깔별 정렬">789</button><button type="button" class="rk-c rk-s'+(byNum?' on':'')+'" data-rk="sortn" aria-label="숫자별 정렬">777</button>'
     +'<button type="button" class="rk-c rk-undo" data-rk="reset" '+dis+' aria-label="되돌리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7a8 8 0 1 1-2 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M3 4v6h6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>'
     +'<button type="button" class="rk-c rk-ok" data-rk="done" '+dis+' aria-label="완료"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>';
-  const info='<div class="rk-info">'+(inn?(opened?'':'<span>첫 등록 '+RK_FIRST+'점 이상</span>'):'')+(my?(W.msg?'<b class="rk-msg">'+E(W.msg)+'</b>':'<span class="rk-tip">타일을 눌러 고른 뒤 묶음이나 ＋를 누르세요</span>'):'')+'</div>';
+  const info='<div class="rk-info">'+(inn?(opened?'':'<span>첫 등록 '+RK_FIRST+'점 이상</span>'):'')+(my?(W.msg?'<b class="rk-msg">'+E(W.msg)+'</b>':'<span class="rk-tip">타일을 끌어서 판 위에 놓으세요 · 묶음 위에 놓으면 이어 붙여요</span>'):'')+'</div>';
   return '<div class="rk-board">'+side+'<div class="rk-mid">'+info+tableH+rack+'</div>'+ctl+'</div>'}
 function rkKey(g){const W=PG.rk;return(g.t||0)+'|'+(W?W.key+JSON.stringify(W.table)+W.hand.join(',')+[...W.sel].join(',')+W.msg+W.byNum:'')}
+
+/* 끌어서 놓기 (마우스·터치) */
+function rkBindDrag(el){let D=null;
+  const end=()=>{if(D&&D.gh)D.gh.remove();el.querySelectorAll('.rk-hov').forEach(x=>x.classList.remove('rk-hov'));D=null};
+  const tgt=(x,y)=>{const u=document.elementFromPoint(x,y);if(!u||!el.contains(u))return null;const st=u.closest('.rk-set');if(st)return{k:'set',i:st.dataset.i,el:st};
+    if(u.closest('.rk-rack'))return{k:'hand',el:u.closest('.rk-rack')};if(u.closest('.rk-table'))return{k:'new',el:u.closest('.rk-table')};return null};
+  el.addEventListener('pointerdown',e=>{const t=e.target.closest('.rk-t');if(!t||t.disabled||e.button>0)return;const g=PG&&PG.g;if(!g||g.k!=='rk'||g.st!=='play'||g.ti!==pgMe(g))return;
+    const W=rkW(g),id=+t.dataset.id,onT=W.table.some(s=>s.includes(id));if(onT&&!(g.opened||{})[pid]&&!W.start.has(id)){W.msg='첫 등록을 해야 바닥 타일을 옮길 수 있어요';pgRender();return}
+    D={id,x0:e.clientX,y0:e.clientY,t,gh:null,pid:e.pointerId};try{t.setPointerCapture(e.pointerId)}catch(er){}e.preventDefault()});
+  el.addEventListener('pointermove',e=>{if(!D||e.pointerId!==D.pid)return;const g=PG&&PG.g;if(!g)return end();
+    if(!D.gh){if(Math.hypot(e.clientX-D.x0,e.clientY-D.y0)<7)return;const W=rkW(g);D.ids=W.sel.has(D.id)&&W.sel.size>1?[...W.sel]:[D.id];
+      const gh=document.createElement('div');gh.className='rk-ghost';gh.innerHTML=D.ids.map(i=>rkTile(i,false,'')).join('');document.body.appendChild(gh);D.gh=gh;
+      D.ids.forEach(i=>{const x=el.querySelector('.rk-t[data-id="'+i+'"]');if(x)x.classList.add('rk-lift')})}
+    D.gh.style.left=e.clientX+'px';D.gh.style.top=e.clientY+'px';D.gh.hidden=true;const T=tgt(e.clientX,e.clientY);D.gh.hidden=false;
+    el.querySelectorAll('.rk-hov').forEach(x=>x.classList.remove('rk-hov'));if(T)T.el.classList.add('rk-hov')});
+  const up=e=>{if(!D||e.pointerId!==D.pid)return;const g=PG&&PG.g;if(!D.gh||!g){end();return}
+    D.gh.hidden=true;const T=tgt(e.clientX,e.clientY),ids=D.ids;end();PG.rkNoClick=Date.now();if(!T)return pgRender();
+    const W=rkW(g);if(T.k==='hand'&&ids.some(i=>!W.start.has(i))){W.msg='바닥에 있던 타일은 내 받침대로 가져올 수 없어요';return pgRender()}
+    W.sel=new Set(ids);rkMove(W,T.k==='set'?T.i:T.k);pgRender()};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',()=>{end();pgRender()})}
 
 /* ===== 소매치기 ===== */
 function gameCounts(el){if(!db)return;const now=Date.now(),fresh=t=>typeof t==='number'&&now-t<600000;const C={cm:0,rv:0,ak:0,bg:0,rk:0,ph:0,dl:0};
